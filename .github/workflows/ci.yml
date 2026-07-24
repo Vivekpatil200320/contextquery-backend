@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      # Placeholder values only -- satisfies Settings' required fields so the
+      # app can be imported in CI without real credentials. Never real secrets.
+      NVIDIA_API_KEY: "ci-placeholder"
+      CHROMA_API_KEY: "ci-placeholder"
+      CHROMA_TENANT: "ci-placeholder"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Verify the app imports cleanly
+        run: python -c "from app.main import app; print('app imports OK')"
+
+      - name: Lint (informational -- not yet enforced as a hard gate)
+        continue-on-error: true
+        run: |
+          pip install ruff
+          ruff check app/
