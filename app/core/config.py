@@ -16,6 +16,10 @@ class Settings(BaseSettings):
     # Retrieval mode: "semantic" (default) or "hybrid" (BM25 + semantic via RRF)
     retrieval_mode: str = "semantic"
 
+    # Supabase (conversation persistence)
+    supabase_url: str = ""
+    supabase_key: str = ""
+
     # Langfuse
     langfuse_public_key: str = ""
     langfuse_secret_key: str = ""

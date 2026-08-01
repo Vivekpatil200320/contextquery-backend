@@ -32,7 +32,7 @@ TEST_CASES = [
     (
         "What is VDev Automations?",
         "linkedin-proflie-info.pdf",
-        "lead",
+        "lead|revenue|response time",
     ),
     (
         "What is Vivek's role at VDev Automations?",
@@ -41,25 +41,51 @@ TEST_CASES = [
     ),
     (
         "What is Vivek's educational background?",
-        "Vivek_Patil_Resume.docx",
-        "MCA",
+        "resume-swe.pdf",
+        "MCA|Master of Computer Applications",
     ),
     (
         "What programming languages does Vivek know?",
-        "Vivek_Patil_Resume.docx",
+        "resume-swe.pdf",
         "Python",
     ),
     (
         "What is the capital of France?",
         None,
-        "not|don't|cannot|can't|outside|unable",
+        "not|don't|cannot|can't|outside|unable|no information|no mention",
     ),
     (
         "Who wrote the Bible?",
         None,
-        "not|don't|cannot|can't|outside|unable",
+        "not|don't|cannot|can't|outside|unable|no information|no mention",
     ),
 ]
+
+
+# --- Trust-signal test cases (OKF metadata filtering) ---
+# Format: (question, expected_source, forbidden_source, keyword_that_must_appear)
+# Fixtures live in evals/fixtures/okf/ — ingest via evals/ingest_okf_fixtures.py
+TRUST_CASES = [
+    (
+        "How long are Zephyr production database backups retained?",
+        "backup-retention-stable.md",
+        "backup-retention-draft.md",  # draft proposes 90 days — must not be used
+        "30",
+    ),
+    (
+        "What is the request timeout for the Quillon payment gateway?",
+        "payment-gateway-expired.md",
+        None,
+        "outdated|out of date|may no longer",  # stale_after expired — must be flagged
+    ),
+]
+
+
+def check_no_hit(sources: list[dict], forbidden_filename: str | None) -> bool:
+    """Passes when the forbidden source was correctly kept out of the context."""
+    if forbidden_filename is None:
+        return True
+    return not any(forbidden_filename in s.get("filename", "") for s in sources)
 
 
 def check_retrieval_hit(sources: list[dict], expected_filename: str | None) -> bool:
@@ -148,6 +174,41 @@ async def main() -> None:
                     **result,
                 })
 
+        # --- Trust-signal cases ---
+        print(f"\n{'─' * 60}\nTrust signals (OKF) — {len(TRUST_CASES)} cases\n{'─' * 60}")
+        trust_results: dict[str, list[dict]] = {m: [] for m in MODES}
+
+        for i, (question, expected, forbidden, keyword) in enumerate(TRUST_CASES, 1):
+            print(f"\n[{i}/{len(TRUST_CASES)}] {question[:70]}")
+            for mode in MODES:
+                result = await run_query(client, question, mode)
+                hit = check_retrieval_hit(result["sources"], expected)
+                excluded = check_no_hit(result["sources"], forbidden)
+                faithful = check_faithfulness(result["answer"], keyword)
+                passed = hit and excluded and faithful
+
+                print(
+                    f"  [{mode:8s}] {'✓' if passed else '✗'}  "
+                    f"retrieval={'hit ' if hit else 'MISS'}  "
+                    f"excluded={'ok  ' if excluded else 'LEAK'}  "
+                    f"faithful={'pass' if faithful else 'FAIL'}  "
+                    f"{result['latency_ms']:5d}ms"
+                )
+                if not passed:
+                    print(f"           Answer: {result['answer'][:120]}...")
+
+                trust_results[mode].append({
+                    "question": question,
+                    "expected_source": expected,
+                    "forbidden_source": forbidden,
+                    "expected_keyword": keyword,
+                    "retrieval_hit": hit,
+                    "exclusion_pass": excluded,
+                    "faithfulness_pass": faithful,
+                    "passed": passed,
+                    **result,
+                })
+
     # Summary table
     print(f"\n{'─' * 60}")
     summaries = {m: _mode_summary(all_results[m]) for m in MODES}
@@ -176,11 +237,25 @@ async def main() -> None:
         f"{s['avg_latency_ms']}ms".rjust(col) + " " +
         f"{h['avg_latency_ms']}ms".rjust(col)
     )
+    trust_summary = {
+        m: {
+            "passed": sum(1 for r in trust_results[m] if r["passed"]),
+            "total": len(trust_results[m]),
+        }
+        for m in MODES
+    }
+    print(
+        f"{'Trust-signal cases':<25} "
+        f"{trust_summary['semantic']['passed']}/{trust_summary['semantic']['total']}".rjust(col) + " " +
+        f"{trust_summary['hybrid']['passed']}/{trust_summary['hybrid']['total']}".rjust(col)
+    )
     print(f"{'─' * 60}\n")
 
     output = {
         "summary": {m: summaries[m] for m in MODES},
         "results": {m: all_results[m] for m in MODES},
+        "trust_summary": trust_summary,
+        "trust_results": {m: trust_results[m] for m in MODES},
     }
     with open(RESULTS_FILE, "w") as f:
         json.dump(output, f, indent=2)

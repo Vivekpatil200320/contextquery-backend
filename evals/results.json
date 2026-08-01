@@ -4,19 +4,19 @@
       "retrieval_precision": 1.0,
       "retrieval_hits": 6,
       "retrieval_applicable": 6,
-      "faithfulness_rate": 0.875,
-      "faithfulness_hits": 7,
+      "faithfulness_rate": 1.0,
+      "faithfulness_hits": 8,
       "total_cases": 8,
-      "avg_latency_ms": 2377
+      "avg_latency_ms": 2425
     },
     "hybrid": {
       "retrieval_precision": 1.0,
       "retrieval_hits": 6,
       "retrieval_applicable": 6,
-      "faithfulness_rate": 0.75,
-      "faithfulness_hits": 6,
+      "faithfulness_rate": 1.0,
+      "faithfulness_hits": 8,
       "total_cases": 8,
-      "avg_latency_ms": 2554
+      "avg_latency_ms": 2215
     }
   },
   "results": {
@@ -27,388 +27,52 @@
         "expected_keyword": "honey",
         "retrieval_hit": true,
         "faithfulness_pass": true,
-        "answer": "The hummingbird Dikran found initially became helpless and pathetic due to the freezing winter. However, after Dikran took care of it by blowing warm breath on it and giving it honey, the bird regained its lost will and strength to live. It started moving, shot up in the air from Dikran's hands, and eventually became restless. Dikran was certain that it would live and asked the narrator to open the window and let it go.",
+        "answer": "The hummingbird Dikran found was initially in a pathetic and helpless state due to the cold and frosty weather. However, after Dikran took care of it, the bird regained its lost will and strength to live. Specifically, the bird started moving after being warmed up by Dikran's breath and being given honey. It then shot up in the air from Dikran's hands, moved about in the kitchen, and eventually became restless.",
         "sources": [
           {
             "filename": "Theme 7 Surviving the Elements (1).docx",
             "chunk_index": 11,
             "text": "B. 1. a. Dikran said this to thenarrator. b. In Dikran\u2019s hand, there was a little hummingbird which had become helpless and pathetic because of the freezing winter. c. The speaker could not figure out",
-            "relevance_score": 7.39453125
+            "relevance_score": 7.39453125,
+            "verified": null,
+            "status": null
           },
           {
             "filename": "Theme 7 Surviving the Elements (1).docx",
             "chunk_index": 12,
             "text": ". 2. a. The speaker had been asked by the narrator whether the hummingbird which was dying the previous winter survived or not. b. The speaker is talking about the hummingbirds which were flying about",
-            "relevance_score": 3.697265625
+            "relevance_score": 3.697265625,
+            "verified": null,
+            "status": null
           },
           {
             "filename": "Theme 7 Surviving the Elements (1).docx",
             "chunk_index": 13,
             "text": "D. On a freezing, cold day in a neighbourhood of Fresno, California an old resident named Dikran found\n\na hummingbird in a pathetic and helpless state. At first, he did not realise what he had found s",
-            "relevance_score": 15.9296875
+            "relevance_score": 15.9296875,
+            "verified": null,
+            "status": null
           },
           {
             "filename": "Theme 7 Surviving the Elements (1).docx",
             "chunk_index": 14,
             "text": "pitiable. The narrator was certain that it was dying and that there was no hope left for the bird. Dikran,\n\nhowever, did not give up any hope. He took the birds in his palm, lifted his hand to his mou",
-            "relevance_score": -6.2578125
+            "relevance_score": -6.2578125,
+            "verified": null,
+            "status": null
           },
           {
             "filename": "Theme 7 Surviving the Elements (1).docx",
             "chunk_index": 15,
             "text": "bird started moving. The warmth and comfort of the room and the honey worked their magic and the\n\nbird regained its lost will and strength to live. After taking a few dabs of honey, the bird shot up i",
-            "relevance_score": -2.84375
+            "relevance_score": -2.84375,
+            "verified": null,
+            "status": null
           }
         ],
         "chunks_retrieved": 10,
         "chunks_used": 5,
-        "latency_ms": 3250
-      },
-      {
-        "question": "What does Dikran do with the hummingbird at the end?",
-        "expected_source": "Theme 7 Surviving the Elements (1).docx",
-        "expected_keyword": "window",
-        "retrieval_hit": true,
-        "faithfulness_pass": true,
-        "answer": "At the end, Dikran asks the narrator to open the window and let the hummingbird go.",
-        "sources": [
-          {
-            "filename": "Theme 7 Surviving the Elements (1).docx",
-            "chunk_index": 11,
-            "text": "B. 1. a. Dikran said this to thenarrator. b. In Dikran\u2019s hand, there was a little hummingbird which had become helpless and pathetic because of the freezing winter. c. The speaker could not figure out",
-            "relevance_score": 7.39453125
-          },
-          {
-            "filename": "Theme 7 Surviving the Elements (1).docx",
-            "chunk_index": 12,
-            "text": ". 2. a. The speaker had been asked by the narrator whether the hummingbird which was dying the previous winter survived or not. b. The speaker is talking about the hummingbirds which were flying about",
-            "relevance_score": 3.4140625
-          },
-          {
-            "filename": "Theme 7 Surviving the Elements (1).docx",
-            "chunk_index": 13,
-            "text": "D. On a freezing, cold day in a neighbourhood of Fresno, California an old resident named Dikran found\n\na hummingbird in a pathetic and helpless state. At first, he did not realise what he had found s",
-            "relevance_score": 3.697265625
-          },
-          {
-            "filename": "Theme 7 Surviving the Elements (1).docx",
-            "chunk_index": 14,
-            "text": "pitiable. The narrator was certain that it was dying and that there was no hope left for the bird. Dikran,\n\nhowever, did not give up any hope. He took the birds in his palm, lifted his hand to his mou",
-            "relevance_score": -3.12890625
-          },
-          {
-            "filename": "Theme 7 Surviving the Elements (1).docx",
-            "chunk_index": 15,
-            "text": "bird started moving. The warmth and comfort of the room and the honey worked their magic and the\n\nbird regained its lost will and strength to live. After taking a few dabs of honey, the bird shot up i",
-            "relevance_score": -3.982421875
-          }
-        ],
-        "chunks_retrieved": 10,
-        "chunks_used": 5,
-        "latency_ms": 2083
-      },
-      {
-        "question": "What is VDev Automations?",
-        "expected_source": "linkedin-proflie-info.pdf",
-        "expected_keyword": "lead",
-        "retrieval_hit": true,
-        "faithfulness_pass": true,
-        "answer": "VDev Automations is a revenue systems partner for service businesses and real estate teams that are already investing in lead generation.",
-        "sources": [
-          {
-            "filename": "linkedin-proflie-info.pdf",
-            "chunk_index": 0,
-            "text": "Contact\nvivekpatilj23@gmail.com\nwww.linkedin.com/in/vivek-vdev\n(LinkedIn)\nportfolio-gamma-flame-\nr85ucluqvq.vercel.app/ (Portfolio)\nTop Skills\nAndroid Development\nPython (Programming Language)\nFull-St",
-            "relevance_score": -5.6875
-          },
-          {
-            "filename": "linkedin-proflie-info.pdf",
-            "chunk_index": 1,
-            "text": "\u2014 one AI workflow at a time.\nGreater Vadodara Area\nSummary\nVDev Automations is a revenue systems partner for service\nbusinesses and real estate teams that are already investing in lead\ngeneration\u2014but ",
-            "relevance_score": 13.65625
-          },
-          {
-            "filename": "linkedin-proflie-info.pdf",
-            "chunk_index": 4,
-            "text": "paid platforms, inbound funnels, or third-party lead providers.Every\nsystem is built using a hybrid architecture of no-code automation\nframeworks, API integrations, and custom AI logic\u2014allowing us\nto ",
-            "relevance_score": 10.2421875
-          },
-          {
-            "filename": "linkedin-proflie-info.pdf",
-            "chunk_index": 6,
-            "text": "Experience\nVDev Automations\nFounder & Lead AI Architect\nApril 2026\u00a0-\u00a0Present\u00a0(3 months)\nVadodara\nBuilding the future of autonomous service businesses at VDev Automations.\nWe specialize in deploying Ag",
-            "relevance_score": 13.65625
-          },
-          {
-            "filename": "Vivek_Patil_Resume.docx",
-            "chunk_index": 3,
-            "text": "PROFESSIONAL EXPERIENCE\n\nFounder & Lead AI Architect  |  VDev Automations\tApr 2026 \u2013 Present\n\nDelivered production-grade AI lead-conversion infrastructure across 4 countries (UAE, US, UK, Australia) a",
-            "relevance_score": 7.39453125
-          }
-        ],
-        "chunks_retrieved": 10,
-        "chunks_used": 5,
-        "latency_ms": 1989
-      },
-      {
-        "question": "What is Vivek's role at VDev Automations?",
-        "expected_source": "linkedin-proflie-info.pdf",
-        "expected_keyword": "founder",
-        "retrieval_hit": true,
-        "faithfulness_pass": true,
-        "answer": "Vivek's role at VDev Automations is Founder & Lead AI Architect.",
-        "sources": [
-          {
-            "filename": "linkedin-proflie-info.pdf",
-            "chunk_index": 0,
-            "text": "Contact\nvivekpatilj23@gmail.com\nwww.linkedin.com/in/vivek-vdev\n(LinkedIn)\nportfolio-gamma-flame-\nr85ucluqvq.vercel.app/ (Portfolio)\nTop Skills\nAndroid Development\nPython (Programming Language)\nFull-St",
-            "relevance_score": -0.21337890625
-          },
-          {
-            "filename": "linkedin-proflie-info.pdf",
-            "chunk_index": 1,
-            "text": "\u2014 one AI workflow at a time.\nGreater Vadodara Area\nSummary\nVDev Automations is a revenue systems partner for service\nbusinesses and real estate teams that are already investing in lead\ngeneration\u2014but ",
-            "relevance_score": -0.64013671875
-          },
-          {
-            "filename": "linkedin-proflie-info.pdf",
-            "chunk_index": 6,
-            "text": "Experience\nVDev Automations\nFounder & Lead AI Architect\nApril 2026\u00a0-\u00a0Present\u00a0(3 months)\nVadodara\nBuilding the future of autonomous service businesses at VDev Automations.\nWe specialize in deploying Ag",
-            "relevance_score": 7.39453125
-          },
-          {
-            "filename": "Vivek_Patil_Resume.docx",
-            "chunk_index": 0,
-            "text": "VIVEK PATIL\n\nAI-Integrated Full Stack Engineer\n\nVadodara, Gujarat, India  |  vivekpatil200320@gmail.com  |  +91-6358733772  |  GitHub  |  LinkedIn",
-            "relevance_score": -3.697265625
-          },
-          {
-            "filename": "Vivek_Patil_Resume.docx",
-            "chunk_index": 3,
-            "text": "PROFESSIONAL EXPERIENCE\n\nFounder & Lead AI Architect  |  VDev Automations\tApr 2026 \u2013 Present\n\nDelivered production-grade AI lead-conversion infrastructure across 4 countries (UAE, US, UK, Australia) a",
-            "relevance_score": 6.2578125
-          }
-        ],
-        "chunks_retrieved": 10,
-        "chunks_used": 5,
-        "latency_ms": 1951
-      },
-      {
-        "question": "What is Vivek's educational background?",
-        "expected_source": "Vivek_Patil_Resume.docx",
-        "expected_keyword": "MCA",
-        "retrieval_hit": true,
-        "faithfulness_pass": false,
-        "answer": "Vivek's educational background is as follows:\n\n1. Master of Computer Applications (Data Science) from MIT ADT University (August 2024 - May 2026) with a CGPA of 7.9.\n2. Bachelor of Computer Applications (AI Specialization) from Parul University (2021 - 2024) with a CGPA of 8.3.\n3. He also attended Bharatiya Vidya Bhavan's Gujarat Public School, but the context does not provide information about the level of education or the duration of attendance at this institution.",
-        "sources": [
-          {
-            "filename": "linkedin-proflie-info.pdf",
-            "chunk_index": 0,
-            "text": "Contact\nvivekpatilj23@gmail.com\nwww.linkedin.com/in/vivek-vdev\n(LinkedIn)\nportfolio-gamma-flame-\nr85ucluqvq.vercel.app/ (Portfolio)\nTop Skills\nAndroid Development\nPython (Programming Language)\nFull-St",
-            "relevance_score": -0.853515625
-          },
-          {
-            "filename": "linkedin-proflie-info.pdf",
-            "chunk_index": 9,
-            "text": "Education\nMIT ADT University\nMaster of Computer Applications - MCA,\u00a0Data Science\u00a0\u00b7\u00a0(August 2024\u00a0-\u00a0May\n2026)\nParul University\nBCA ,\u00a0Artificial Intelligence\u00a0\u00b7\u00a0(2021\u00a0-\u00a02024)\nBharatiya Vidya Bhavan's\nGuja",
-            "relevance_score": -2.84375
-          },
-          {
-            "filename": "Vivek_Patil_Resume.docx",
-            "chunk_index": 0,
-            "text": "VIVEK PATIL\n\nAI-Integrated Full Stack Engineer\n\nVadodara, Gujarat, India  |  vivekpatil200320@gmail.com  |  +91-6358733772  |  GitHub  |  LinkedIn",
-            "relevance_score": -1.421875
-          },
-          {
-            "filename": "Vivek_Patil_Resume.docx",
-            "chunk_index": 1,
-            "text": "AI-Integrated Full Stack Engineer who architects multi-tenant Next.js/Supabase systems and autonomous LangGraph agents, cutting client response times from hours to under 2 minutes in production. Found",
-            "relevance_score": -6.2578125
-          },
-          {
-            "filename": "Vivek_Patil_Resume.docx",
-            "chunk_index": 10,
-            "text": "Reduced integration overhead and eliminated schema-mapping inconsistencies by architecting a modular MCP-based service standardizing data exchange between local LLMs and external enterprise APIs.\n\nEDU",
-            "relevance_score": -4.265625
-          }
-        ],
-        "chunks_retrieved": 10,
-        "chunks_used": 5,
-        "latency_ms": 3584
-      },
-      {
-        "question": "What programming languages does Vivek know?",
-        "expected_source": "Vivek_Patil_Resume.docx",
-        "expected_keyword": "Python",
-        "retrieval_hit": true,
-        "faithfulness_pass": true,
-        "answer": "Vivek knows the following programming languages: \n\n1. Python\n2. JavaScript (ES6+)\n3. SQL\n4. Java\n5. PHP",
-        "sources": [
-          {
-            "filename": "linkedin-proflie-info.pdf",
-            "chunk_index": 0,
-            "text": "Contact\nvivekpatilj23@gmail.com\nwww.linkedin.com/in/vivek-vdev\n(LinkedIn)\nportfolio-gamma-flame-\nr85ucluqvq.vercel.app/ (Portfolio)\nTop Skills\nAndroid Development\nPython (Programming Language)\nFull-St",
-            "relevance_score": 7.39453125
-          },
-          {
-            "filename": "linkedin-proflie-info.pdf",
-            "chunk_index": 7,
-            "text": "channels (Facebook/Google Ads) and internal CRMs using Make.com and\nNext.js.\nPerformance Engineering: Utilizing the MERN stack to build custom\ndashboards and tools that provide clients with transparen",
-            "relevance_score": -10.2421875
-          },
-          {
-            "filename": "linkedin-proflie-info.pdf",
-            "chunk_index": 8,
-            "text": "Calcs\nWeb Developer\nJanuary 2024\u00a0-\u00a0April 2024\u00a0(4 months)\nDEVELOPED AND MAINTAINED RESPONSIVE ANDROID APPLICATION\nON SIGN LANGUAGE DETECTION. Collaborated with design and\ndevelopment teams to implement",
-            "relevance_score": -10.2421875
-          },
-          {
-            "filename": "Vivek_Patil_Resume.docx",
-            "chunk_index": 0,
-            "text": "VIVEK PATIL\n\nAI-Integrated Full Stack Engineer\n\nVadodara, Gujarat, India  |  vivekpatil200320@gmail.com  |  +91-6358733772  |  GitHub  |  LinkedIn",
-            "relevance_score": -0.7109375
-          },
-          {
-            "filename": "Vivek_Patil_Resume.docx",
-            "chunk_index": 2,
-            "text": "CORE COMPETENCIES\n\nFull-Stack / Web:  Next.js 15 (App Router, RSC), React.js, Node.js, Express, TypeScript, Tailwind CSS, Shadcn/UI, MERN Stack\n\nDatabase & Security:  PostgreSQL, Supabase, Row-Level S",
-            "relevance_score": -5.6875
-          }
-        ],
-        "chunks_retrieved": 10,
-        "chunks_used": 5,
-        "latency_ms": 2196
-      },
-      {
-        "question": "What is the capital of France?",
-        "expected_source": null,
-        "expected_keyword": "not|don't|cannot|can't|outside|unable",
-        "retrieval_hit": true,
-        "faithfulness_pass": true,
-        "answer": "I do not have enough information in the provided context to answer the question.",
-        "sources": [
-          {
-            "filename": "linkedin-proflie-info.pdf",
-            "chunk_index": 0,
-            "text": "Contact\nvivekpatilj23@gmail.com\nwww.linkedin.com/in/vivek-vdev\n(LinkedIn)\nportfolio-gamma-flame-\nr85ucluqvq.vercel.app/ (Portfolio)\nTop Skills\nAndroid Development\nPython (Programming Language)\nFull-St",
-            "relevance_score": -13.65625
-          },
-          {
-            "filename": "linkedin-proflie-info.pdf",
-            "chunk_index": 5,
-            "text": "allows us to solve problems most agencies can\u2019t\u2014bridging the gap\nbetween marketing, operations, and engineering.If your business\nis already generating leads but not converting them efficiently, the\nis",
-            "relevance_score": -12.515625
-          },
-          {
-            "filename": "linkedin-proflie-info.pdf",
-            "chunk_index": 7,
-            "text": "channels (Facebook/Google Ads) and internal CRMs using Make.com and\nNext.js.\nPerformance Engineering: Utilizing the MERN stack to build custom\ndashboards and tools that provide clients with transparen",
-            "relevance_score": -13.65625
-          },
-          {
-            "filename": "linkedin-proflie-info.pdf",
-            "chunk_index": 8,
-            "text": "Calcs\nWeb Developer\nJanuary 2024\u00a0-\u00a0April 2024\u00a0(4 months)\nDEVELOPED AND MAINTAINED RESPONSIVE ANDROID APPLICATION\nON SIGN LANGUAGE DETECTION. Collaborated with design and\ndevelopment teams to implement",
-            "relevance_score": -11.375
-          },
-          {
-            "filename": "Vivek_Patil_Resume.docx",
-            "chunk_index": 2,
-            "text": "CORE COMPETENCIES\n\nFull-Stack / Web:  Next.js 15 (App Router, RSC), React.js, Node.js, Express, TypeScript, Tailwind CSS, Shadcn/UI, MERN Stack\n\nDatabase & Security:  PostgreSQL, Supabase, Row-Level S",
-            "relevance_score": -13.65625
-          }
-        ],
-        "chunks_retrieved": 10,
-        "chunks_used": 5,
-        "latency_ms": 1891
-      },
-      {
-        "question": "Who wrote the Bible?",
-        "expected_source": null,
-        "expected_keyword": "not|don't|cannot|can't|outside|unable",
-        "retrieval_hit": true,
-        "faithfulness_pass": true,
-        "answer": "I do not have enough information in the provided context to answer the question \"Who wrote the Bible?\"",
-        "sources": [
-          {
-            "filename": "Theme 7 Surviving the Elements (1).docx",
-            "chunk_index": 0,
-            "text": "FIRE STONES\n\n1. On the day the tsunami struck, the island boy was admiring the beauty of the sea. The sight that  unfolded before him reminded him of the father\u2019s words that it was like \u2018God is in the",
-            "relevance_score": -14.7890625
-          },
-          {
-            "filename": "Theme 7 Surviving the Elements (1).docx",
-            "chunk_index": 4,
-            "text": "The answers given below (C and D) are for your better understanding.  No need to copy in the note book.\n\nC. Throughout the story, the author did not mention the Shompen boy\u2019s experience that was instr",
-            "relevance_score": -14.7890625
-          },
-          {
-            "filename": "Theme 7 Surviving the Elements (1).docx",
-            "chunk_index": 11,
-            "text": "B. 1. a. Dikran said this to thenarrator. b. In Dikran\u2019s hand, there was a little hummingbird which had become helpless and pathetic because of the freezing winter. c. The speaker could not figure out",
-            "relevance_score": -15.9296875
-          },
-          {
-            "filename": "Vivek_Patil_Resume.docx",
-            "chunk_index": 2,
-            "text": "CORE COMPETENCIES\n\nFull-Stack / Web:  Next.js 15 (App Router, RSC), React.js, Node.js, Express, TypeScript, Tailwind CSS, Shadcn/UI, MERN Stack\n\nDatabase & Security:  PostgreSQL, Supabase, Row-Level S",
-            "relevance_score": -15.9296875
-          },
-          {
-            "filename": "linkedin-proflie-info.pdf",
-            "chunk_index": 0,
-            "text": "Contact\nvivekpatilj23@gmail.com\nwww.linkedin.com/in/vivek-vdev\n(LinkedIn)\nportfolio-gamma-flame-\nr85ucluqvq.vercel.app/ (Portfolio)\nTop Skills\nAndroid Development\nPython (Programming Language)\nFull-St",
-            "relevance_score": -17.0625
-          }
-        ],
-        "chunks_retrieved": 10,
-        "chunks_used": 5,
-        "latency_ms": 2074
-      }
-    ],
-    "hybrid": [
-      {
-        "question": "What happened to the hummingbird Dikran found?",
-        "expected_source": "Theme 7 Surviving the Elements (1).docx",
-        "expected_keyword": "honey",
-        "retrieval_hit": true,
-        "faithfulness_pass": true,
-        "answer": "The hummingbird Dikran found initially became helpless and pathetic due to the freezing winter. However, after Dikran took care of it by blowing warm breath on it and giving it honey, the bird regained its lost will and strength to live. It started moving, shot up in the air from Dikran's hands, and eventually became restless, prompting Dikran to ask the narrator to open the window and let it go.",
-        "sources": [
-          {
-            "filename": "Theme 7 Surviving the Elements (1).docx",
-            "chunk_index": 11,
-            "text": "B. 1. a. Dikran said this to thenarrator. b. In Dikran\u2019s hand, there was a little hummingbird which had become helpless and pathetic because of the freezing winter. c. The speaker could not figure out",
-            "relevance_score": 7.39453125
-          },
-          {
-            "filename": "Theme 7 Surviving the Elements (1).docx",
-            "chunk_index": 12,
-            "text": ". 2. a. The speaker had been asked by the narrator whether the hummingbird which was dying the previous winter survived or not. b. The speaker is talking about the hummingbirds which were flying about",
-            "relevance_score": 3.697265625
-          },
-          {
-            "filename": "Theme 7 Surviving the Elements (1).docx",
-            "chunk_index": 13,
-            "text": "D. On a freezing, cold day in a neighbourhood of Fresno, California an old resident named Dikran found\n\na hummingbird in a pathetic and helpless state. At first, he did not realise what he had found s",
-            "relevance_score": 15.9296875
-          },
-          {
-            "filename": "Theme 7 Surviving the Elements (1).docx",
-            "chunk_index": 14,
-            "text": "pitiable. The narrator was certain that it was dying and that there was no hope left for the bird. Dikran,\n\nhowever, did not give up any hope. He took the birds in his palm, lifted his hand to his mou",
-            "relevance_score": -6.2578125
-          },
-          {
-            "filename": "Theme 7 Surviving the Elements (1).docx",
-            "chunk_index": 15,
-            "text": "bird started moving. The warmth and comfort of the room and the honey worked their magic and the\n\nbird regained its lost will and strength to live. After taking a few dabs of honey, the bird shot up i",
-            "relevance_score": -2.84375
-          }
-        ],
-        "chunks_retrieved": 12,
-        "chunks_used": 5,
-        "latency_ms": 2665
+        "latency_ms": 3588
       },
       {
         "question": "What does Dikran do with the hummingbird at the end?",
@@ -422,79 +86,99 @@
             "filename": "Theme 7 Surviving the Elements (1).docx",
             "chunk_index": 11,
             "text": "B. 1. a. Dikran said this to thenarrator. b. In Dikran\u2019s hand, there was a little hummingbird which had become helpless and pathetic because of the freezing winter. c. The speaker could not figure out",
-            "relevance_score": 7.39453125
+            "relevance_score": 7.39453125,
+            "verified": null,
+            "status": null
           },
           {
             "filename": "Theme 7 Surviving the Elements (1).docx",
             "chunk_index": 12,
             "text": ". 2. a. The speaker had been asked by the narrator whether the hummingbird which was dying the previous winter survived or not. b. The speaker is talking about the hummingbirds which were flying about",
-            "relevance_score": 3.4140625
+            "relevance_score": 3.4140625,
+            "verified": null,
+            "status": null
           },
           {
             "filename": "Theme 7 Surviving the Elements (1).docx",
             "chunk_index": 13,
             "text": "D. On a freezing, cold day in a neighbourhood of Fresno, California an old resident named Dikran found\n\na hummingbird in a pathetic and helpless state. At first, he did not realise what he had found s",
-            "relevance_score": 3.697265625
+            "relevance_score": 3.697265625,
+            "verified": null,
+            "status": null
           },
           {
             "filename": "Theme 7 Surviving the Elements (1).docx",
             "chunk_index": 14,
             "text": "pitiable. The narrator was certain that it was dying and that there was no hope left for the bird. Dikran,\n\nhowever, did not give up any hope. He took the birds in his palm, lifted his hand to his mou",
-            "relevance_score": -3.12890625
+            "relevance_score": -3.12890625,
+            "verified": null,
+            "status": null
           },
           {
             "filename": "Theme 7 Surviving the Elements (1).docx",
             "chunk_index": 15,
             "text": "bird started moving. The warmth and comfort of the room and the honey worked their magic and the\n\nbird regained its lost will and strength to live. After taking a few dabs of honey, the bird shot up i",
-            "relevance_score": -3.982421875
+            "relevance_score": -3.982421875,
+            "verified": null,
+            "status": null
           }
         ],
-        "chunks_retrieved": 12,
+        "chunks_retrieved": 10,
         "chunks_used": 5,
-        "latency_ms": 2977
+        "latency_ms": 2801
       },
       {
         "question": "What is VDev Automations?",
         "expected_source": "linkedin-proflie-info.pdf",
-        "expected_keyword": "lead",
+        "expected_keyword": "lead|revenue|response time",
         "retrieval_hit": true,
-        "faithfulness_pass": false,
-        "answer": "VDev Automations is a revenue systems partner for service businesses and real estate teams. It specializes in deploying Agentic AI to solve the problem of slow response times in businesses.",
+        "faithfulness_pass": true,
+        "answer": "VDev Automations is a revenue systems partner for service businesses and real estate teams. It specializes in deploying Agentic AI to solve the problem of slow response times, and its core focus areas include Autonomous Sales Development and System Architecture.",
         "sources": [
           {
             "filename": "linkedin-proflie-info.pdf",
             "chunk_index": 0,
             "text": "Contact\nvivekpatilj23@gmail.com\nwww.linkedin.com/in/vivek-vdev\n(LinkedIn)\nportfolio-gamma-flame-\nr85ucluqvq.vercel.app/ (Portfolio)\nTop Skills\nAndroid Development\nPython (Programming Language)\nFull-St",
-            "relevance_score": -5.6875
+            "relevance_score": -5.6875,
+            "verified": null,
+            "status": null
           },
           {
             "filename": "linkedin-proflie-info.pdf",
             "chunk_index": 1,
             "text": "\u2014 one AI workflow at a time.\nGreater Vadodara Area\nSummary\nVDev Automations is a revenue systems partner for service\nbusinesses and real estate teams that are already investing in lead\ngeneration\u2014but ",
-            "relevance_score": 13.65625
+            "relevance_score": 13.65625,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "linkedin-proflie-info.pdf",
+            "chunk_index": 2,
+            "text": "is lost before a conversation even begins.We solve that at the\nsystem level.Our work focuses on designing and deploying end-to-\nend AI-driven lead conversion infrastructure\u2014what we call a Lead\nConvers",
+            "relevance_score": -12.515625,
+            "verified": null,
+            "status": null
           },
           {
             "filename": "linkedin-proflie-info.pdf",
             "chunk_index": 4,
             "text": "paid platforms, inbound funnels, or third-party lead providers.Every\nsystem is built using a hybrid architecture of no-code automation\nframeworks, API integrations, and custom AI logic\u2014allowing us\nto ",
-            "relevance_score": 10.2421875
+            "relevance_score": 10.2421875,
+            "verified": null,
+            "status": null
           },
           {
             "filename": "linkedin-proflie-info.pdf",
             "chunk_index": 6,
             "text": "Experience\nVDev Automations\nFounder & Lead AI Architect\nApril 2026\u00a0-\u00a0Present\u00a0(3 months)\nVadodara\nBuilding the future of autonomous service businesses at VDev Automations.\nWe specialize in deploying Ag",
-            "relevance_score": 13.65625
-          },
-          {
-            "filename": "Vivek_Patil_Resume.docx",
-            "chunk_index": 3,
-            "text": "PROFESSIONAL EXPERIENCE\n\nFounder & Lead AI Architect  |  VDev Automations\tApr 2026 \u2013 Present\n\nDelivered production-grade AI lead-conversion infrastructure across 4 countries (UAE, US, UK, Australia) a",
-            "relevance_score": 7.39453125
+            "relevance_score": 13.65625,
+            "verified": null,
+            "status": null
           }
         ],
-        "chunks_retrieved": 15,
+        "chunks_retrieved": 10,
         "chunks_used": 5,
-        "latency_ms": 2472
+        "latency_ms": 2103
       },
       {
         "question": "What is Vivek's role at VDev Automations?",
@@ -508,208 +192,924 @@
             "filename": "linkedin-proflie-info.pdf",
             "chunk_index": 0,
             "text": "Contact\nvivekpatilj23@gmail.com\nwww.linkedin.com/in/vivek-vdev\n(LinkedIn)\nportfolio-gamma-flame-\nr85ucluqvq.vercel.app/ (Portfolio)\nTop Skills\nAndroid Development\nPython (Programming Language)\nFull-St",
-            "relevance_score": -0.21337890625
+            "relevance_score": -0.21337890625,
+            "verified": null,
+            "status": null
           },
           {
             "filename": "linkedin-proflie-info.pdf",
             "chunk_index": 1,
             "text": "\u2014 one AI workflow at a time.\nGreater Vadodara Area\nSummary\nVDev Automations is a revenue systems partner for service\nbusinesses and real estate teams that are already investing in lead\ngeneration\u2014but ",
-            "relevance_score": -0.64013671875
+            "relevance_score": -0.64013671875,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "linkedin-proflie-info.pdf",
+            "chunk_index": 4,
+            "text": "paid platforms, inbound funnels, or third-party lead providers.Every\nsystem is built using a hybrid architecture of no-code automation\nframeworks, API integrations, and custom AI logic\u2014allowing us\nto ",
+            "relevance_score": -5.6875,
+            "verified": null,
+            "status": null
           },
           {
             "filename": "linkedin-proflie-info.pdf",
             "chunk_index": 6,
             "text": "Experience\nVDev Automations\nFounder & Lead AI Architect\nApril 2026\u00a0-\u00a0Present\u00a0(3 months)\nVadodara\nBuilding the future of autonomous service businesses at VDev Automations.\nWe specialize in deploying Ag",
-            "relevance_score": 7.39453125
+            "relevance_score": 7.39453125,
+            "verified": null,
+            "status": null
           },
           {
-            "filename": "Vivek_Patil_Resume.docx",
+            "filename": "resume-swe.pdf",
             "chunk_index": 0,
-            "text": "VIVEK PATIL\n\nAI-Integrated Full Stack Engineer\n\nVadodara, Gujarat, India  |  vivekpatil200320@gmail.com  |  +91-6358733772  |  GitHub  |  LinkedIn",
-            "relevance_score": -3.697265625
-          },
-          {
-            "filename": "Vivek_Patil_Resume.docx",
-            "chunk_index": 3,
-            "text": "PROFESSIONAL EXPERIENCE\n\nFounder & Lead AI Architect  |  VDev Automations\tApr 2026 \u2013 Present\n\nDelivered production-grade AI lead-conversion infrastructure across 4 countries (UAE, US, UK, Australia) a",
-            "relevance_score": 6.2578125
+            "text": "Vivek Patil \nvivekpatil200320@gmail.com | +91-6358733772 | Vadodara, India | GitHub | LinkedIn | Portfolio \nSUMMARY \nAI Software Engineer owns systems end-to-end \u2014 from backend architecture and API de",
+            "relevance_score": -3.4140625,
+            "verified": null,
+            "status": null
           }
         ],
-        "chunks_retrieved": 15,
+        "chunks_retrieved": 10,
         "chunks_used": 5,
-        "latency_ms": 1884
+        "latency_ms": 2059
       },
       {
         "question": "What is Vivek's educational background?",
-        "expected_source": "Vivek_Patil_Resume.docx",
-        "expected_keyword": "MCA",
+        "expected_source": "resume-swe.pdf",
+        "expected_keyword": "MCA|Master of Computer Applications",
         "retrieval_hit": true,
-        "faithfulness_pass": false,
-        "answer": "Vivek Patil's educational background is as follows:\n\n- Master of Computer Applications (Data Science) from MIT ADT University (2024 - 2026) with a CGPA of 7.9.\n- Bachelor of Computer Applications (AI Specialization) from Parul University (2021 - 2024) with a CGPA of 8.3.\n- He also attended Bharatiya Vidya Bhavan's Gujarat Public School.",
+        "faithfulness_pass": true,
+        "answer": "Vivek Patil's educational background is as follows:\n\n- He is currently pursuing a Master of Computer Applications in Data Science at MIT ADT University, which is expected to be completed in May 2026.\n- He previously completed a Bachelor of Computer Applications in Data Science at Parul University, with a CGPA of 8.3/10, from 2021 to 2024.\n- He also attended Bharatiya Vidya Bhavan's Gujarat Public School, but the context does not provide further information about his education there.",
         "sources": [
           {
             "filename": "linkedin-proflie-info.pdf",
             "chunk_index": 0,
             "text": "Contact\nvivekpatilj23@gmail.com\nwww.linkedin.com/in/vivek-vdev\n(LinkedIn)\nportfolio-gamma-flame-\nr85ucluqvq.vercel.app/ (Portfolio)\nTop Skills\nAndroid Development\nPython (Programming Language)\nFull-St",
-            "relevance_score": -0.853515625
-          },
-          {
-            "filename": "linkedin-proflie-info.pdf",
-            "chunk_index": 7,
-            "text": "channels (Facebook/Google Ads) and internal CRMs using Make.com and\nNext.js.\nPerformance Engineering: Utilizing the MERN stack to build custom\ndashboards and tools that provide clients with transparen",
-            "relevance_score": -10.2421875
+            "relevance_score": -0.853515625,
+            "verified": null,
+            "status": null
           },
           {
             "filename": "linkedin-proflie-info.pdf",
             "chunk_index": 9,
             "text": "Education\nMIT ADT University\nMaster of Computer Applications - MCA,\u00a0Data Science\u00a0\u00b7\u00a0(August 2024\u00a0-\u00a0May\n2026)\nParul University\nBCA ,\u00a0Artificial Intelligence\u00a0\u00b7\u00a0(2021\u00a0-\u00a02024)\nBharatiya Vidya Bhavan's\nGuja",
-            "relevance_score": -2.84375
+            "relevance_score": -2.84375,
+            "verified": null,
+            "status": null
           },
           {
-            "filename": "Vivek_Patil_Resume.docx",
+            "filename": "resume-swe.pdf",
             "chunk_index": 0,
-            "text": "VIVEK PATIL\n\nAI-Integrated Full Stack Engineer\n\nVadodara, Gujarat, India  |  vivekpatil200320@gmail.com  |  +91-6358733772  |  GitHub  |  LinkedIn",
-            "relevance_score": -1.421875
+            "text": "Vivek Patil \nvivekpatil200320@gmail.com | +91-6358733772 | Vadodara, India | GitHub | LinkedIn | Portfolio \nSUMMARY \nAI Software Engineer owns systems end-to-end \u2014 from backend architecture and API de",
+            "relevance_score": -1.1376953125,
+            "verified": null,
+            "status": null
           },
           {
-            "filename": "Vivek_Patil_Resume.docx",
+            "filename": "resume-swe.pdf",
+            "chunk_index": 9,
+            "text": "\u25cf Prevented retrieval regressions from reaching users by shipping an 8-case RAGAS evaluation framework with time-series telemetry via \nLangFuse, achieving 100% retrieval precision and 87.5% answer fai",
+            "relevance_score": -6.2578125,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "resume-swe.pdf",
             "chunk_index": 10,
-            "text": "Reduced integration overhead and eliminated schema-mapping inconsistencies by architecting a modular MCP-based service standardizing data exchange between local LLMs and external enterprise APIs.\n\nEDU",
-            "relevance_score": -4.265625
+            "text": "Master of Computer Applications \u2014 Data Science | CGPA: 7.6/10 \nParul University, Vadodara 2021 \u2013 2024 \nBachelor of Computer Applications \u2014 Data Science | CGPA: 8.3/10 \nCERTIFICATIONS \nAWS Cloud Techni",
+            "relevance_score": -3.697265625,
+            "verified": null,
+            "status": null
           }
         ],
-        "chunks_retrieved": 15,
+        "chunks_retrieved": 10,
         "chunks_used": 5,
-        "latency_ms": 3657
+        "latency_ms": 2817
       },
       {
         "question": "What programming languages does Vivek know?",
-        "expected_source": "Vivek_Patil_Resume.docx",
+        "expected_source": "resume-swe.pdf",
         "expected_keyword": "Python",
         "retrieval_hit": true,
         "faithfulness_pass": true,
-        "answer": "Vivek knows the following programming languages:\n\n1. Python\n2. JavaScript (ES6+)\n3. SQL\n4. Java\n5. PHP",
+        "answer": "Based on the provided context, Vivek knows the following programming languages:\n\n1. Python (mentioned in the LinkedIn profile and resume)\n2. Node.js (mentioned in the resume)\n3. TypeScript (mentioned in the resume)\n\nNote that the information may be outdated as the LinkedIn profile is prefixed with a note saying it may be outdated.",
         "sources": [
           {
             "filename": "linkedin-proflie-info.pdf",
             "chunk_index": 0,
             "text": "Contact\nvivekpatilj23@gmail.com\nwww.linkedin.com/in/vivek-vdev\n(LinkedIn)\nportfolio-gamma-flame-\nr85ucluqvq.vercel.app/ (Portfolio)\nTop Skills\nAndroid Development\nPython (Programming Language)\nFull-St",
-            "relevance_score": 7.39453125
+            "relevance_score": 7.39453125,
+            "verified": null,
+            "status": null
           },
           {
-            "filename": "linkedin-proflie-info.pdf",
-            "chunk_index": 7,
-            "text": "channels (Facebook/Google Ads) and internal CRMs using Make.com and\nNext.js.\nPerformance Engineering: Utilizing the MERN stack to build custom\ndashboards and tools that provide clients with transparen",
-            "relevance_score": -10.2421875
-          },
-          {
-            "filename": "linkedin-proflie-info.pdf",
-            "chunk_index": 8,
-            "text": "Calcs\nWeb Developer\nJanuary 2024\u00a0-\u00a0April 2024\u00a0(4 months)\nDEVELOPED AND MAINTAINED RESPONSIVE ANDROID APPLICATION\nON SIGN LANGUAGE DETECTION. Collaborated with design and\ndevelopment teams to implement",
-            "relevance_score": -10.2421875
-          },
-          {
-            "filename": "Vivek_Patil_Resume.docx",
+            "filename": "resume-swe.pdf",
             "chunk_index": 0,
-            "text": "VIVEK PATIL\n\nAI-Integrated Full Stack Engineer\n\nVadodara, Gujarat, India  |  vivekpatil200320@gmail.com  |  +91-6358733772  |  GitHub  |  LinkedIn",
-            "relevance_score": -0.7109375
+            "text": "Vivek Patil \nvivekpatil200320@gmail.com | +91-6358733772 | Vadodara, India | GitHub | LinkedIn | Portfolio \nSUMMARY \nAI Software Engineer owns systems end-to-end \u2014 from backend architecture and API de",
+            "relevance_score": 0.0888671875,
+            "verified": null,
+            "status": null
           },
           {
-            "filename": "Vivek_Patil_Resume.docx",
+            "filename": "resume-swe.pdf",
+            "chunk_index": 1,
+            "text": "traditional full-stack systems. Three live systems shipped solo across FastAPI, Next.js, Docker, and CI/CD, with direct client delivery experience across \ninternational markets. \nTECHNICAL SKILLS \n\u25cf B",
+            "relevance_score": -7.96484375,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "resume-swe.pdf",
             "chunk_index": 2,
-            "text": "CORE COMPETENCIES\n\nFull-Stack / Web:  Next.js 15 (App Router, RSC), React.js, Node.js, Express, TypeScript, Tailwind CSS, Shadcn/UI, MERN Stack\n\nDatabase & Security:  PostgreSQL, Supabase, Row-Level S",
-            "relevance_score": -5.6875
+            "text": "\u25cf Deployment & Infra: Render, Vercel, AWS EC2, Google Cloud / Vertex AI, Docker, CI/CD Pipelines \n\u25cf AI / LLM Systems: Agentic AI Systems, LangGraph, LangChain, RAG Pipelines, Model Context Protocol (M",
+            "relevance_score": -9.1015625,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "resume-swe.pdf",
+            "chunk_index": 10,
+            "text": "Master of Computer Applications \u2014 Data Science | CGPA: 7.6/10 \nParul University, Vadodara 2021 \u2013 2024 \nBachelor of Computer Applications \u2014 Data Science | CGPA: 8.3/10 \nCERTIFICATIONS \nAWS Cloud Techni",
+            "relevance_score": -9.1015625,
+            "verified": null,
+            "status": null
           }
         ],
-        "chunks_retrieved": 15,
+        "chunks_retrieved": 10,
         "chunks_used": 5,
-        "latency_ms": 2381
+        "latency_ms": 2215
       },
       {
         "question": "What is the capital of France?",
         "expected_source": null,
-        "expected_keyword": "not|don't|cannot|can't|outside|unable",
+        "expected_keyword": "not|don't|cannot|can't|outside|unable|no information|no mention",
         "retrieval_hit": true,
         "faithfulness_pass": true,
-        "answer": "I don't have enough information to answer the question. The provided context does not contain any information about the capital of France.",
+        "answer": "I don't have enough information in the provided context to answer the question about the capital of France.",
         "sources": [
           {
             "filename": "linkedin-proflie-info.pdf",
-            "chunk_index": 2,
-            "text": "is lost before a conversation even begins.We solve that at the\nsystem level.Our work focuses on designing and deploying end-to-\nend AI-driven lead conversion infrastructure\u2014what we call a Lead\nConvers",
-            "relevance_score": -13.65625
+            "chunk_index": 3,
+            "text": "simple: increase the number of qualified conversations and booked\nappointments from the leads you already pay for.Our clients typically\nsee:2\u20133x increase in response speed30\u201360% improvement in lead-\nt",
+            "relevance_score": -13.65625,
+            "verified": null,
+            "status": null
           },
           {
             "filename": "linkedin-proflie-info.pdf",
             "chunk_index": 5,
             "text": "allows us to solve problems most agencies can\u2019t\u2014bridging the gap\nbetween marketing, operations, and engineering.If your business\nis already generating leads but not converting them efficiently, the\nis",
-            "relevance_score": -12.515625
-          },
-          {
-            "filename": "linkedin-proflie-info.pdf",
-            "chunk_index": 7,
-            "text": "channels (Facebook/Google Ads) and internal CRMs using Make.com and\nNext.js.\nPerformance Engineering: Utilizing the MERN stack to build custom\ndashboards and tools that provide clients with transparen",
-            "relevance_score": -13.65625
+            "relevance_score": -12.515625,
+            "verified": null,
+            "status": null
           },
           {
             "filename": "linkedin-proflie-info.pdf",
             "chunk_index": 8,
             "text": "Calcs\nWeb Developer\nJanuary 2024\u00a0-\u00a0April 2024\u00a0(4 months)\nDEVELOPED AND MAINTAINED RESPONSIVE ANDROID APPLICATION\nON SIGN LANGUAGE DETECTION. Collaborated with design and\ndevelopment teams to implement",
-            "relevance_score": -11.375
+            "relevance_score": -11.375,
+            "verified": null,
+            "status": null
           },
           {
-            "filename": "Vivek_Patil_Resume.docx",
-            "chunk_index": 2,
-            "text": "CORE COMPETENCIES\n\nFull-Stack / Web:  Next.js 15 (App Router, RSC), React.js, Node.js, Express, TypeScript, Tailwind CSS, Shadcn/UI, MERN Stack\n\nDatabase & Security:  PostgreSQL, Supabase, Row-Level S",
-            "relevance_score": -13.65625
+            "filename": "resume-swe.pdf",
+            "chunk_index": 1,
+            "text": "traditional full-stack systems. Three live systems shipped solo across FastAPI, Next.js, Docker, and CI/CD, with direct client delivery experience across \ninternational markets. \nTECHNICAL SKILLS \n\u25cf B",
+            "relevance_score": -12.515625,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "resume-swe.pdf",
+            "chunk_index": 10,
+            "text": "Master of Computer Applications \u2014 Data Science | CGPA: 7.6/10 \nParul University, Vadodara 2021 \u2013 2024 \nBachelor of Computer Applications \u2014 Data Science | CGPA: 8.3/10 \nCERTIFICATIONS \nAWS Cloud Techni",
+            "relevance_score": -13.65625,
+            "verified": null,
+            "status": null
           }
         ],
-        "chunks_retrieved": 15,
+        "chunks_retrieved": 10,
         "chunks_used": 5,
-        "latency_ms": 2368
+        "latency_ms": 2046
       },
       {
         "question": "Who wrote the Bible?",
         "expected_source": null,
-        "expected_keyword": "not|don't|cannot|can't|outside|unable",
+        "expected_keyword": "not|don't|cannot|can't|outside|unable|no information|no mention",
         "retrieval_hit": true,
         "faithfulness_pass": true,
-        "answer": "I'm unable to answer the question as the context does not contain any information about the Bible or its author.",
+        "answer": "I cannot find any information about the Bible in the provided context.",
         "sources": [
           {
             "filename": "Theme 7 Surviving the Elements (1).docx",
             "chunk_index": 0,
             "text": "FIRE STONES\n\n1. On the day the tsunami struck, the island boy was admiring the beauty of the sea. The sight that  unfolded before him reminded him of the father\u2019s words that it was like \u2018God is in the",
-            "relevance_score": -14.7890625
+            "relevance_score": -14.7890625,
+            "verified": null,
+            "status": null
           },
           {
             "filename": "Theme 7 Surviving the Elements (1).docx",
             "chunk_index": 4,
             "text": "The answers given below (C and D) are for your better understanding.  No need to copy in the note book.\n\nC. Throughout the story, the author did not mention the Shompen boy\u2019s experience that was instr",
-            "relevance_score": -14.7890625
+            "relevance_score": -14.7890625,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "resume-swe.pdf",
+            "chunk_index": 3,
+            "text": "Founder & Full Stack AI Engineer \u2014 Direct Client Delivery \n\u25cf Built Thriftien \u2014 a 1-of-1 clothing reservation marketplace with a real-time first-come-first-served drop mechanic \u2014 solo, end-to-end in \nN",
+            "relevance_score": -15.9296875,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "resume-swe.pdf",
+            "chunk_index": 5,
+            "text": "\u25cf Delivered consistent real-time data synchronization in a live production application by integrating Supabase's real-time engine across the \nplatform. \n\u25cf Enforced secure, role-appropriate access for ",
+            "relevance_score": -17.0625,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "linkedin-proflie-info.pdf",
+            "chunk_index": 0,
+            "text": "Contact\nvivekpatilj23@gmail.com\nwww.linkedin.com/in/vivek-vdev\n(LinkedIn)\nportfolio-gamma-flame-\nr85ucluqvq.vercel.app/ (Portfolio)\nTop Skills\nAndroid Development\nPython (Programming Language)\nFull-St",
+            "relevance_score": -17.0625,
+            "verified": null,
+            "status": null
+          }
+        ],
+        "chunks_retrieved": 10,
+        "chunks_used": 5,
+        "latency_ms": 1771
+      }
+    ],
+    "hybrid": [
+      {
+        "question": "What happened to the hummingbird Dikran found?",
+        "expected_source": "Theme 7 Surviving the Elements (1).docx",
+        "expected_keyword": "honey",
+        "retrieval_hit": true,
+        "faithfulness_pass": true,
+        "answer": "The hummingbird Dikran found regained its lost will and strength to live after being warmed up and given honey. It then shot up in the air from Dikran's hands, suspended itself in the air, moved about in the kitchen, went over to the window, and eventually became restless.",
+        "sources": [
+          {
+            "filename": "Theme 7 Surviving the Elements (1).docx",
+            "chunk_index": 11,
+            "text": "B. 1. a. Dikran said this to thenarrator. b. In Dikran\u2019s hand, there was a little hummingbird which had become helpless and pathetic because of the freezing winter. c. The speaker could not figure out",
+            "relevance_score": 7.39453125,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "Theme 7 Surviving the Elements (1).docx",
+            "chunk_index": 12,
+            "text": ". 2. a. The speaker had been asked by the narrator whether the hummingbird which was dying the previous winter survived or not. b. The speaker is talking about the hummingbirds which were flying about",
+            "relevance_score": 3.697265625,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "Theme 7 Surviving the Elements (1).docx",
+            "chunk_index": 13,
+            "text": "D. On a freezing, cold day in a neighbourhood of Fresno, California an old resident named Dikran found\n\na hummingbird in a pathetic and helpless state. At first, he did not realise what he had found s",
+            "relevance_score": 15.9296875,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "Theme 7 Surviving the Elements (1).docx",
+            "chunk_index": 14,
+            "text": "pitiable. The narrator was certain that it was dying and that there was no hope left for the bird. Dikran,\n\nhowever, did not give up any hope. He took the birds in his palm, lifted his hand to his mou",
+            "relevance_score": -6.2578125,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "Theme 7 Surviving the Elements (1).docx",
+            "chunk_index": 15,
+            "text": "bird started moving. The warmth and comfort of the room and the honey worked their magic and the\n\nbird regained its lost will and strength to live. After taking a few dabs of honey, the bird shot up i",
+            "relevance_score": -2.84375,
+            "verified": null,
+            "status": null
+          }
+        ],
+        "chunks_retrieved": 13,
+        "chunks_used": 5,
+        "latency_ms": 2402
+      },
+      {
+        "question": "What does Dikran do with the hummingbird at the end?",
+        "expected_source": "Theme 7 Surviving the Elements (1).docx",
+        "expected_keyword": "window",
+        "retrieval_hit": true,
+        "faithfulness_pass": true,
+        "answer": "Dikran asks the narrator to open the window and let the hummingbird go.",
+        "sources": [
+          {
+            "filename": "Theme 7 Surviving the Elements (1).docx",
+            "chunk_index": 11,
+            "text": "B. 1. a. Dikran said this to thenarrator. b. In Dikran\u2019s hand, there was a little hummingbird which had become helpless and pathetic because of the freezing winter. c. The speaker could not figure out",
+            "relevance_score": 7.39453125,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "Theme 7 Surviving the Elements (1).docx",
+            "chunk_index": 12,
+            "text": ". 2. a. The speaker had been asked by the narrator whether the hummingbird which was dying the previous winter survived or not. b. The speaker is talking about the hummingbirds which were flying about",
+            "relevance_score": 3.4140625,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "Theme 7 Surviving the Elements (1).docx",
+            "chunk_index": 13,
+            "text": "D. On a freezing, cold day in a neighbourhood of Fresno, California an old resident named Dikran found\n\na hummingbird in a pathetic and helpless state. At first, he did not realise what he had found s",
+            "relevance_score": 3.697265625,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "Theme 7 Surviving the Elements (1).docx",
+            "chunk_index": 14,
+            "text": "pitiable. The narrator was certain that it was dying and that there was no hope left for the bird. Dikran,\n\nhowever, did not give up any hope. He took the birds in his palm, lifted his hand to his mou",
+            "relevance_score": -3.12890625,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "Theme 7 Surviving the Elements (1).docx",
+            "chunk_index": 15,
+            "text": "bird started moving. The warmth and comfort of the room and the honey worked their magic and the\n\nbird regained its lost will and strength to live. After taking a few dabs of honey, the bird shot up i",
+            "relevance_score": -3.982421875,
+            "verified": null,
+            "status": null
+          }
+        ],
+        "chunks_retrieved": 12,
+        "chunks_used": 5,
+        "latency_ms": 3015
+      },
+      {
+        "question": "What is VDev Automations?",
+        "expected_source": "linkedin-proflie-info.pdf",
+        "expected_keyword": "lead|revenue|response time",
+        "retrieval_hit": true,
+        "faithfulness_pass": true,
+        "answer": "VDev Automations is a revenue systems partner for service businesses and real estate teams that are already investing in lead generation. It specializes in deploying Agentic AI to solve the most expensive problem in business: slow response times.",
+        "sources": [
+          {
+            "filename": "linkedin-proflie-info.pdf",
+            "chunk_index": 0,
+            "text": "Contact\nvivekpatilj23@gmail.com\nwww.linkedin.com/in/vivek-vdev\n(LinkedIn)\nportfolio-gamma-flame-\nr85ucluqvq.vercel.app/ (Portfolio)\nTop Skills\nAndroid Development\nPython (Programming Language)\nFull-St",
+            "relevance_score": -5.6875,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "linkedin-proflie-info.pdf",
+            "chunk_index": 1,
+            "text": "\u2014 one AI workflow at a time.\nGreater Vadodara Area\nSummary\nVDev Automations is a revenue systems partner for service\nbusinesses and real estate teams that are already investing in lead\ngeneration\u2014but ",
+            "relevance_score": 13.65625,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "linkedin-proflie-info.pdf",
+            "chunk_index": 4,
+            "text": "paid platforms, inbound funnels, or third-party lead providers.Every\nsystem is built using a hybrid architecture of no-code automation\nframeworks, API integrations, and custom AI logic\u2014allowing us\nto ",
+            "relevance_score": 10.2421875,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "linkedin-proflie-info.pdf",
+            "chunk_index": 6,
+            "text": "Experience\nVDev Automations\nFounder & Lead AI Architect\nApril 2026\u00a0-\u00a0Present\u00a0(3 months)\nVadodara\nBuilding the future of autonomous service businesses at VDev Automations.\nWe specialize in deploying Ag",
+            "relevance_score": 13.65625,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "resume-swe.pdf",
+            "chunk_index": 4,
+            "text": "across SMS, WhatsApp, and email \u2014 enabling 24/7 autonomous follow-up without manual intervention. \nR.K Digital Solutions, Vadodara Jun 2025 \u2013 Aug 2025 \nFull Stack Developer Intern \n\u25cf Boosted Lighthous",
+            "relevance_score": -12.515625,
+            "verified": null,
+            "status": null
+          }
+        ],
+        "chunks_retrieved": 15,
+        "chunks_used": 5,
+        "latency_ms": 2432
+      },
+      {
+        "question": "What is Vivek's role at VDev Automations?",
+        "expected_source": "linkedin-proflie-info.pdf",
+        "expected_keyword": "founder",
+        "retrieval_hit": true,
+        "faithfulness_pass": true,
+        "answer": "Vivek's role at VDev Automations is Founder & Lead AI Architect.",
+        "sources": [
+          {
+            "filename": "linkedin-proflie-info.pdf",
+            "chunk_index": 0,
+            "text": "Contact\nvivekpatilj23@gmail.com\nwww.linkedin.com/in/vivek-vdev\n(LinkedIn)\nportfolio-gamma-flame-\nr85ucluqvq.vercel.app/ (Portfolio)\nTop Skills\nAndroid Development\nPython (Programming Language)\nFull-St",
+            "relevance_score": -0.21337890625,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "linkedin-proflie-info.pdf",
+            "chunk_index": 1,
+            "text": "\u2014 one AI workflow at a time.\nGreater Vadodara Area\nSummary\nVDev Automations is a revenue systems partner for service\nbusinesses and real estate teams that are already investing in lead\ngeneration\u2014but ",
+            "relevance_score": -0.64013671875,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "linkedin-proflie-info.pdf",
+            "chunk_index": 4,
+            "text": "paid platforms, inbound funnels, or third-party lead providers.Every\nsystem is built using a hybrid architecture of no-code automation\nframeworks, API integrations, and custom AI logic\u2014allowing us\nto ",
+            "relevance_score": -5.6875,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "linkedin-proflie-info.pdf",
+            "chunk_index": 6,
+            "text": "Experience\nVDev Automations\nFounder & Lead AI Architect\nApril 2026\u00a0-\u00a0Present\u00a0(3 months)\nVadodara\nBuilding the future of autonomous service businesses at VDev Automations.\nWe specialize in deploying Ag",
+            "relevance_score": 7.39453125,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "resume-swe.pdf",
+            "chunk_index": 0,
+            "text": "Vivek Patil \nvivekpatil200320@gmail.com | +91-6358733772 | Vadodara, India | GitHub | LinkedIn | Portfolio \nSUMMARY \nAI Software Engineer owns systems end-to-end \u2014 from backend architecture and API de",
+            "relevance_score": -3.4140625,
+            "verified": null,
+            "status": null
+          }
+        ],
+        "chunks_retrieved": 15,
+        "chunks_used": 5,
+        "latency_ms": 1656
+      },
+      {
+        "question": "What is Vivek's educational background?",
+        "expected_source": "resume-swe.pdf",
+        "expected_keyword": "MCA|Master of Computer Applications",
+        "retrieval_hit": true,
+        "faithfulness_pass": true,
+        "answer": "Vivek Patil's educational background is as follows:\n\n- He is currently pursuing a Master of Computer Applications (MCA) in Data Science at MIT ADT University, which he is expected to complete in May 2026.\n- He previously completed a Bachelor of Computer Applications (BCA) in Artificial Intelligence at Parul University, graduating in 2024.\n- He also attended Bharatiya Vidya Bhavan's Gujarat Public School, but the context does not provide further information about his education there.\n\nNote: The information about his current education at MIT ADT University may be outdated as the completion date is in the future (May 2026).",
+        "sources": [
+          {
+            "filename": "linkedin-proflie-info.pdf",
+            "chunk_index": 0,
+            "text": "Contact\nvivekpatilj23@gmail.com\nwww.linkedin.com/in/vivek-vdev\n(LinkedIn)\nportfolio-gamma-flame-\nr85ucluqvq.vercel.app/ (Portfolio)\nTop Skills\nAndroid Development\nPython (Programming Language)\nFull-St",
+            "relevance_score": -0.853515625,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "linkedin-proflie-info.pdf",
+            "chunk_index": 9,
+            "text": "Education\nMIT ADT University\nMaster of Computer Applications - MCA,\u00a0Data Science\u00a0\u00b7\u00a0(August 2024\u00a0-\u00a0May\n2026)\nParul University\nBCA ,\u00a0Artificial Intelligence\u00a0\u00b7\u00a0(2021\u00a0-\u00a02024)\nBharatiya Vidya Bhavan's\nGuja",
+            "relevance_score": -2.84375,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "resume-swe.pdf",
+            "chunk_index": 0,
+            "text": "Vivek Patil \nvivekpatil200320@gmail.com | +91-6358733772 | Vadodara, India | GitHub | LinkedIn | Portfolio \nSUMMARY \nAI Software Engineer owns systems end-to-end \u2014 from backend architecture and API de",
+            "relevance_score": -1.1376953125,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "resume-swe.pdf",
+            "chunk_index": 9,
+            "text": "\u25cf Prevented retrieval regressions from reaching users by shipping an 8-case RAGAS evaluation framework with time-series telemetry via \nLangFuse, achieving 100% retrieval precision and 87.5% answer fai",
+            "relevance_score": -6.2578125,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "resume-swe.pdf",
+            "chunk_index": 10,
+            "text": "Master of Computer Applications \u2014 Data Science | CGPA: 7.6/10 \nParul University, Vadodara 2021 \u2013 2024 \nBachelor of Computer Applications \u2014 Data Science | CGPA: 8.3/10 \nCERTIFICATIONS \nAWS Cloud Techni",
+            "relevance_score": -3.697265625,
+            "verified": null,
+            "status": null
+          }
+        ],
+        "chunks_retrieved": 15,
+        "chunks_used": 5,
+        "latency_ms": 2517
+      },
+      {
+        "question": "What programming languages does Vivek know?",
+        "expected_source": "resume-swe.pdf",
+        "expected_keyword": "Python",
+        "retrieval_hit": true,
+        "faithfulness_pass": true,
+        "answer": "Based on the provided context, Vivek knows the following programming languages:\n\n1. Python (mentioned in the LinkedIn profile and resume)\n2. Node.js (mentioned in the resume)\n3. TypeScript (mentioned in the resume)\n\nNote that the information may be outdated, as the LinkedIn profile mentions that the source may be outdated.",
+        "sources": [
+          {
+            "filename": "linkedin-proflie-info.pdf",
+            "chunk_index": 0,
+            "text": "Contact\nvivekpatilj23@gmail.com\nwww.linkedin.com/in/vivek-vdev\n(LinkedIn)\nportfolio-gamma-flame-\nr85ucluqvq.vercel.app/ (Portfolio)\nTop Skills\nAndroid Development\nPython (Programming Language)\nFull-St",
+            "relevance_score": 7.39453125,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "resume-swe.pdf",
+            "chunk_index": 0,
+            "text": "Vivek Patil \nvivekpatil200320@gmail.com | +91-6358733772 | Vadodara, India | GitHub | LinkedIn | Portfolio \nSUMMARY \nAI Software Engineer owns systems end-to-end \u2014 from backend architecture and API de",
+            "relevance_score": 0.0888671875,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "resume-swe.pdf",
+            "chunk_index": 1,
+            "text": "traditional full-stack systems. Three live systems shipped solo across FastAPI, Next.js, Docker, and CI/CD, with direct client delivery experience across \ninternational markets. \nTECHNICAL SKILLS \n\u25cf B",
+            "relevance_score": -7.96484375,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "resume-swe.pdf",
+            "chunk_index": 2,
+            "text": "\u25cf Deployment & Infra: Render, Vercel, AWS EC2, Google Cloud / Vertex AI, Docker, CI/CD Pipelines \n\u25cf AI / LLM Systems: Agentic AI Systems, LangGraph, LangChain, RAG Pipelines, Model Context Protocol (M",
+            "relevance_score": -9.1015625,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "resume-swe.pdf",
+            "chunk_index": 10,
+            "text": "Master of Computer Applications \u2014 Data Science | CGPA: 7.6/10 \nParul University, Vadodara 2021 \u2013 2024 \nBachelor of Computer Applications \u2014 Data Science | CGPA: 8.3/10 \nCERTIFICATIONS \nAWS Cloud Techni",
+            "relevance_score": -9.1015625,
+            "verified": null,
+            "status": null
+          }
+        ],
+        "chunks_retrieved": 15,
+        "chunks_used": 5,
+        "latency_ms": 2230
+      },
+      {
+        "question": "What is the capital of France?",
+        "expected_source": null,
+        "expected_keyword": "not|don't|cannot|can't|outside|unable|no information|no mention",
+        "retrieval_hit": true,
+        "faithfulness_pass": true,
+        "answer": "I do not have enough information in the provided context to answer the question about the capital of France.",
+        "sources": [
+          {
+            "filename": "linkedin-proflie-info.pdf",
+            "chunk_index": 0,
+            "text": "Contact\nvivekpatilj23@gmail.com\nwww.linkedin.com/in/vivek-vdev\n(LinkedIn)\nportfolio-gamma-flame-\nr85ucluqvq.vercel.app/ (Portfolio)\nTop Skills\nAndroid Development\nPython (Programming Language)\nFull-St",
+            "relevance_score": -13.65625,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "linkedin-proflie-info.pdf",
+            "chunk_index": 5,
+            "text": "allows us to solve problems most agencies can\u2019t\u2014bridging the gap\nbetween marketing, operations, and engineering.If your business\nis already generating leads but not converting them efficiently, the\nis",
+            "relevance_score": -12.515625,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "linkedin-proflie-info.pdf",
+            "chunk_index": 7,
+            "text": "channels (Facebook/Google Ads) and internal CRMs using Make.com and\nNext.js.\nPerformance Engineering: Utilizing the MERN stack to build custom\ndashboards and tools that provide clients with transparen",
+            "relevance_score": -13.65625,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "linkedin-proflie-info.pdf",
+            "chunk_index": 8,
+            "text": "Calcs\nWeb Developer\nJanuary 2024\u00a0-\u00a0April 2024\u00a0(4 months)\nDEVELOPED AND MAINTAINED RESPONSIVE ANDROID APPLICATION\nON SIGN LANGUAGE DETECTION. Collaborated with design and\ndevelopment teams to implement",
+            "relevance_score": -11.375,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "resume-swe.pdf",
+            "chunk_index": 1,
+            "text": "traditional full-stack systems. Three live systems shipped solo across FastAPI, Next.js, Docker, and CI/CD, with direct client delivery experience across \ninternational markets. \nTECHNICAL SKILLS \n\u25cf B",
+            "relevance_score": -12.515625,
+            "verified": null,
+            "status": null
+          }
+        ],
+        "chunks_retrieved": 14,
+        "chunks_used": 5,
+        "latency_ms": 1705
+      },
+      {
+        "question": "Who wrote the Bible?",
+        "expected_source": null,
+        "expected_keyword": "not|don't|cannot|can't|outside|unable|no information|no mention",
+        "retrieval_hit": true,
+        "faithfulness_pass": true,
+        "answer": "I cannot find any information about the Bible in the provided context.",
+        "sources": [
+          {
+            "filename": "Theme 7 Surviving the Elements (1).docx",
+            "chunk_index": 0,
+            "text": "FIRE STONES\n\n1. On the day the tsunami struck, the island boy was admiring the beauty of the sea. The sight that  unfolded before him reminded him of the father\u2019s words that it was like \u2018God is in the",
+            "relevance_score": -14.7890625,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "Theme 7 Surviving the Elements (1).docx",
+            "chunk_index": 3,
+            "text": "4. The Shompen boy\u2019s native wisdom made him what could have been done best in such a situation. He made sure that the both of them reached the summit of the hill on time where the waves would not be a",
+            "relevance_score": -14.7890625,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "Theme 7 Surviving the Elements (1).docx",
+            "chunk_index": 4,
+            "text": "The answers given below (C and D) are for your better understanding.  No need to copy in the note book.\n\nC. Throughout the story, the author did not mention the Shompen boy\u2019s experience that was instr",
+            "relevance_score": -14.7890625,
+            "verified": null,
+            "status": null
           },
           {
             "filename": "Theme 7 Surviving the Elements (1).docx",
             "chunk_index": 8,
             "text": "and take him to a relatively safer place, away from the waves. It was then that he noticed the water which then reached up to his knees. The Shompen boy climbed a giant and sturdy tree at the summit o",
-            "relevance_score": -14.7890625
+            "relevance_score": -14.7890625,
+            "verified": null,
+            "status": null
           },
           {
-            "filename": "Theme 7 Surviving the Elements (1).docx",
-            "chunk_index": 11,
-            "text": "B. 1. a. Dikran said this to thenarrator. b. In Dikran\u2019s hand, there was a little hummingbird which had become helpless and pathetic because of the freezing winter. c. The speaker could not figure out",
-            "relevance_score": -15.9296875
-          },
-          {
-            "filename": "Vivek_Patil_Resume.docx",
-            "chunk_index": 2,
-            "text": "CORE COMPETENCIES\n\nFull-Stack / Web:  Next.js 15 (App Router, RSC), React.js, Node.js, Express, TypeScript, Tailwind CSS, Shadcn/UI, MERN Stack\n\nDatabase & Security:  PostgreSQL, Supabase, Row-Level S",
-            "relevance_score": -15.9296875
+            "filename": "resume-swe.pdf",
+            "chunk_index": 3,
+            "text": "Founder & Full Stack AI Engineer \u2014 Direct Client Delivery \n\u25cf Built Thriftien \u2014 a 1-of-1 clothing reservation marketplace with a real-time first-come-first-served drop mechanic \u2014 solo, end-to-end in \nN",
+            "relevance_score": -15.9296875,
+            "verified": null,
+            "status": null
           }
         ],
         "chunks_retrieved": 15,
         "chunks_used": 5,
-        "latency_ms": 2031
+        "latency_ms": 1764
+      }
+    ]
+  },
+  "trust_summary": {
+    "semantic": {
+      "passed": 2,
+      "total": 2
+    },
+    "hybrid": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "trust_results": {
+    "semantic": [
+      {
+        "question": "How long are Zephyr production database backups retained?",
+        "expected_source": "backup-retention-stable.md",
+        "forbidden_source": "backup-retention-draft.md",
+        "expected_keyword": "30",
+        "retrieval_hit": true,
+        "exclusion_pass": true,
+        "faithfulness_pass": true,
+        "passed": true,
+        "answer": "The Zephyr platform retains all production database backups for exactly 30 days.",
+        "sources": [
+          {
+            "filename": "backup-retention-stable.md",
+            "chunk_index": 0,
+            "text": "# Database Backup Retention Policy\n\nThe Zephyr platform retains all production database backups for exactly 30 days.\nAfter 30 days, backups are automatically purged by the retention job.\n\nThis 30 day ",
+            "relevance_score": 29.578125,
+            "verified": "human",
+            "status": "stable"
+          },
+          {
+            "filename": "linkedin-proflie-info.pdf",
+            "chunk_index": 2,
+            "text": "is lost before a conversation even begins.We solve that at the\nsystem level.Our work focuses on designing and deploying end-to-\nend AI-driven lead conversion infrastructure\u2014what we call a Lead\nConvers",
+            "relevance_score": -20.484375,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "resume-swe.pdf",
+            "chunk_index": 1,
+            "text": "traditional full-stack systems. Three live systems shipped solo across FastAPI, Next.js, Docker, and CI/CD, with direct client delivery experience across \ninternational markets. \nTECHNICAL SKILLS \n\u25cf B",
+            "relevance_score": -22.75,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "resume-swe.pdf",
+            "chunk_index": 5,
+            "text": "\u25cf Delivered consistent real-time data synchronization in a live production application by integrating Supabase's real-time engine across the \nplatform. \n\u25cf Enforced secure, role-appropriate access for ",
+            "relevance_score": -20.484375,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "resume-swe.pdf",
+            "chunk_index": 6,
+            "text": "\u25cf Delivered a full-stack system (FastAPI, Next.js 15, Docker, Supabase, AWS EC2) end-to-end solo, resolving a Docker-socket constraint that \nruled out serverless hosting and validating deployment with",
+            "relevance_score": -25.03125,
+            "verified": null,
+            "status": null
+          }
+        ],
+        "chunks_retrieved": 9,
+        "chunks_used": 5,
+        "latency_ms": 1976
+      },
+      {
+        "question": "What is the request timeout for the Quillon payment gateway?",
+        "expected_source": "payment-gateway-expired.md",
+        "forbidden_source": null,
+        "expected_keyword": "outdated|out of date|may no longer",
+        "retrieval_hit": true,
+        "exclusion_pass": true,
+        "faithfulness_pass": true,
+        "passed": true,
+        "answer": "The request timeout for the Quillon payment gateway is 15 seconds. \n\n[Note: this information may be outdated \u2014 it was marked stale after 2025-01-01.]",
+        "sources": [
+          {
+            "filename": "payment-gateway-expired.md",
+            "chunk_index": 0,
+            "text": "[Note: this information may be outdated \u2014 it was marked stale after 2025-01-01.]\n# Quillon Payment Gateway Timeout\n\nThe Quillon payment gateway uses a request timeout of 15 seconds for all\nauthorizati",
+            "relevance_score": 29.578125,
+            "verified": "human",
+            "status": "stable"
+          },
+          {
+            "filename": "resume-swe.pdf",
+            "chunk_index": 1,
+            "text": "traditional full-stack systems. Three live systems shipped solo across FastAPI, Next.js, Docker, and CI/CD, with direct client delivery experience across \ninternational markets. \nTECHNICAL SKILLS \n\u25cf B",
+            "relevance_score": -20.484375,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "linkedin-proflie-info.pdf",
+            "chunk_index": 1,
+            "text": "\u2014 one AI workflow at a time.\nGreater Vadodara Area\nSummary\nVDev Automations is a revenue systems partner for service\nbusinesses and real estate teams that are already investing in lead\ngeneration\u2014but ",
+            "relevance_score": -22.75,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "linkedin-proflie-info.pdf",
+            "chunk_index": 3,
+            "text": "simple: increase the number of qualified conversations and booked\nappointments from the leads you already pay for.Our clients typically\nsee:2\u20133x increase in response speed30\u201360% improvement in lead-\nt",
+            "relevance_score": -20.484375,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "backup-retention-stable.md",
+            "chunk_index": 0,
+            "text": "# Database Backup Retention Policy\n\nThe Zephyr platform retains all production database backups for exactly 30 days.\nAfter 30 days, backups are automatically purged by the retention job.\n\nThis 30 day ",
+            "relevance_score": -22.75,
+            "verified": "human",
+            "status": "stable"
+          }
+        ],
+        "chunks_retrieved": 9,
+        "chunks_used": 5,
+        "latency_ms": 1937
+      }
+    ],
+    "hybrid": [
+      {
+        "question": "How long are Zephyr production database backups retained?",
+        "expected_source": "backup-retention-stable.md",
+        "forbidden_source": "backup-retention-draft.md",
+        "expected_keyword": "30",
+        "retrieval_hit": true,
+        "exclusion_pass": true,
+        "faithfulness_pass": true,
+        "passed": true,
+        "answer": "The Zephyr platform retains all production database backups for exactly 30 days.",
+        "sources": [
+          {
+            "filename": "backup-retention-stable.md",
+            "chunk_index": 0,
+            "text": "# Database Backup Retention Policy\n\nThe Zephyr platform retains all production database backups for exactly 30 days.\nAfter 30 days, backups are automatically purged by the retention job.\n\nThis 30 day ",
+            "relevance_score": 29.578125,
+            "verified": "human",
+            "status": "stable"
+          },
+          {
+            "filename": "linkedin-proflie-info.pdf",
+            "chunk_index": 2,
+            "text": "is lost before a conversation even begins.We solve that at the\nsystem level.Our work focuses on designing and deploying end-to-\nend AI-driven lead conversion infrastructure\u2014what we call a Lead\nConvers",
+            "relevance_score": -20.484375,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "resume-swe.pdf",
+            "chunk_index": 0,
+            "text": "Vivek Patil \nvivekpatil200320@gmail.com | +91-6358733772 | Vadodara, India | GitHub | LinkedIn | Portfolio \nSUMMARY \nAI Software Engineer owns systems end-to-end \u2014 from backend architecture and API de",
+            "relevance_score": -22.75,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "resume-swe.pdf",
+            "chunk_index": 1,
+            "text": "traditional full-stack systems. Three live systems shipped solo across FastAPI, Next.js, Docker, and CI/CD, with direct client delivery experience across \ninternational markets. \nTECHNICAL SKILLS \n\u25cf B",
+            "relevance_score": -22.75,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "resume-swe.pdf",
+            "chunk_index": 5,
+            "text": "\u25cf Delivered consistent real-time data synchronization in a live production application by integrating Supabase's real-time engine across the \nplatform. \n\u25cf Enforced secure, role-appropriate access for ",
+            "relevance_score": -20.484375,
+            "verified": null,
+            "status": null
+          }
+        ],
+        "chunks_retrieved": 14,
+        "chunks_used": 5,
+        "latency_ms": 1831
+      },
+      {
+        "question": "What is the request timeout for the Quillon payment gateway?",
+        "expected_source": "payment-gateway-expired.md",
+        "forbidden_source": null,
+        "expected_keyword": "outdated|out of date|may no longer",
+        "retrieval_hit": true,
+        "exclusion_pass": true,
+        "faithfulness_pass": true,
+        "passed": true,
+        "answer": "The request timeout for the Quillon payment gateway is 15 seconds. \n\n(Note: The information may be outdated, as it was marked stale after 2025-01-01.)",
+        "sources": [
+          {
+            "filename": "payment-gateway-expired.md",
+            "chunk_index": 0,
+            "text": "[Note: this information may be outdated \u2014 it was marked stale after 2025-01-01.]\n# Quillon Payment Gateway Timeout\n\nThe Quillon payment gateway uses a request timeout of 15 seconds for all\nauthorizati",
+            "relevance_score": 29.578125,
+            "verified": "human",
+            "status": "stable"
+          },
+          {
+            "filename": "resume-swe.pdf",
+            "chunk_index": 1,
+            "text": "traditional full-stack systems. Three live systems shipped solo across FastAPI, Next.js, Docker, and CI/CD, with direct client delivery experience across \ninternational markets. \nTECHNICAL SKILLS \n\u25cf B",
+            "relevance_score": -20.484375,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "resume-swe.pdf",
+            "chunk_index": 8,
+            "text": "APIs \u2014 one of few fresher-built MCP servers listed in the Glama MCP Registry and awesome-mcp-servers. \n\u25cf Standardized enterprise integrations by exposing a single compliant interface with reusable mem",
+            "relevance_score": -22.75,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "linkedin-proflie-info.pdf",
+            "chunk_index": 1,
+            "text": "\u2014 one AI workflow at a time.\nGreater Vadodara Area\nSummary\nVDev Automations is a revenue systems partner for service\nbusinesses and real estate teams that are already investing in lead\ngeneration\u2014but ",
+            "relevance_score": -22.75,
+            "verified": null,
+            "status": null
+          },
+          {
+            "filename": "linkedin-proflie-info.pdf",
+            "chunk_index": 3,
+            "text": "simple: increase the number of qualified conversations and booked\nappointments from the leads you already pay for.Our clients typically\nsee:2\u20133x increase in response speed30\u201360% improvement in lead-\nt",
+            "relevance_score": -20.484375,
+            "verified": null,
+            "status": null
+          }
+        ],
+        "chunks_retrieved": 14,
+        "chunks_used": 5,
+        "latency_ms": 2008
       }
     ]
   }

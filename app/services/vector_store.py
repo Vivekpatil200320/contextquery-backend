@@ -14,8 +14,12 @@ def get_collection() -> Any:
             tenant=settings.chroma_tenant,
             database=settings.chroma_database,
         )
-        # get_or_create_collection is safe — idempotent on Cloud too
-        _collection = _client.get_or_create_collection(settings.chroma_collection)
+        # hnsw:space is fixed at creation — an existing collection keeps whatever
+        # space it was created with, so changing this requires recreating it.
+        _collection = _client.get_or_create_collection(
+            settings.chroma_collection,
+            metadata={"hnsw:space": "cosine"},
+        )
     return _collection
 
 def store_chunks(chunks: list[dict], embeddings: list[list[float]]) -> None:
