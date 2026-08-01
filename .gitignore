@@ -7,3 +7,4 @@ __pycache__/
 evals/chroma_backup_prefix.json
 evals/results_after_*.json
 evals/results_baseline_*.json
+evals/results_prefix_*.json
