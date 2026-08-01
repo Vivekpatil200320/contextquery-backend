@@ -9,8 +9,36 @@ from app.services.rerank_service import rerank_chunks
 from app.services.llm_service import generate_grounded_answer, stream_grounded_answer
 from app.core.config import settings
 from app.core.observability import start_trace_or_span
+from app.services import conversation_service
 
 router = APIRouter(prefix="/api", tags=["query"])
+
+
+def _load_history(conversation_id: str | None) -> list[dict]:
+    if not conversation_id:
+        return []
+    return conversation_service.get_history(conversation_id)
+
+
+def _persist_turn(
+    conversation_id: str | None,
+    question: str,
+    answer: str,
+    sources: list[dict],
+) -> None:
+    """Best-effort persistence — a storage failure must not fail the query."""
+    if not conversation_id:
+        return
+    try:
+        is_first_turn = not conversation_service.get_messages(conversation_id)
+        conversation_service.append_message(conversation_id, "user", question)
+        conversation_service.append_message(conversation_id, "assistant", answer, sources)
+        if is_first_turn:
+            conversation_service.rename_conversation(
+                conversation_id, conversation_service.title_from_question(question)
+            )
+    except Exception:
+        pass
 
 
 def _narrative_order(chunks: list[dict]) -> list[dict]:
@@ -86,7 +114,9 @@ async def query_documents(request: QueryRequest):
 
             # Generation span
             t0 = time.perf_counter()
-            answer = await generate_grounded_answer(request.question, reranked)
+            answer = await generate_grounded_answer(
+                request.question, reranked, _load_history(request.conversation_id)
+            )
             generation_ms = round((time.perf_counter() - t0) * 1000)
 
             # Update trace with output & metadata
@@ -104,10 +134,19 @@ async def query_documents(request: QueryRequest):
                     filename=c["metadata"].get("filename", "unknown"),
                     chunk_index=c["metadata"].get("chunk_index", -1),
                     text=c["text"][:200],
-                    relevance_score=c.get("score")
+                    relevance_score=c.get("score"),
+                    verified=c["metadata"].get("okf_verified"),
+                    status=c["metadata"].get("okf_status"),
                 )
                 for c in reranked
             ]
+
+            _persist_turn(
+                request.conversation_id,
+                request.question,
+                answer,
+                [s.model_dump() for s in sources],
+            )
 
             return QueryResponse(
                 answer=answer,
@@ -174,7 +213,9 @@ async def query_documents_stream(request: QueryRequest):
                         {
                             "filename": c["metadata"].get("filename", "unknown"),
                             "chunk_index": c["metadata"].get("chunk_index", -1),
-                            "text": c["text"][:200]
+                            "text": c["text"][:200],
+                            "verified": c["metadata"].get("okf_verified"),
+                            "status": c["metadata"].get("okf_status"),
                         }
                         for c in reranked
                     ]
@@ -185,12 +226,21 @@ async def query_documents_stream(request: QueryRequest):
                 full_answer = []
                 t0 = time.perf_counter()
 
-                async for token in stream_grounded_answer(request.question, reranked):
+                async for token in stream_grounded_answer(
+                    request.question, reranked, _load_history(request.conversation_id)
+                ):
                     token_payload = {"type": "token", "data": token}
                     yield f"data: {json_lib.dumps(token_payload)}\n\n"
                     full_answer.append(token)
 
                 generation_ms = round((time.perf_counter() - t0) * 1000)
+
+                _persist_turn(
+                    request.conversation_id,
+                    request.question,
+                    "".join(full_answer),
+                    sources_payload["data"],
+                )
 
                 trace.update(
                     output={"answer": "".join(full_answer), "sources_used": len(reranked)},

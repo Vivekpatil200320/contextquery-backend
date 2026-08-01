@@ -1,14 +1,14 @@
 import concurrent.futures
 
 from app.services.vector_store import get_collection
-from app.services.embedding_service import get_embedder
+from app.services.embedding_service import embed_query
 from app.services.bm25_service import bm25_search
+from app.services.trust_filter import apply_trust_filters
 from app.core.config import settings
 
 
 def _semantic_search(question: str, top_k: int = 10) -> dict:
-    embedder = get_embedder()
-    query_embedding = embedder.embed_query(question)
+    query_embedding = embed_query(question)
     collection = get_collection()
     results = collection.query(
         query_embeddings=[query_embedding],
@@ -60,6 +60,8 @@ def retrieve_chunks(question: str, top_k: int = 10, mode: str | None = None) -> 
             bm25 = bm25_future.result()
         except Exception:
             bm25 = {"documents": [], "metadatas": [], "ids": []}
-        return _reciprocal_rank_fusion(semantic, bm25)
+        results = _reciprocal_rank_fusion(semantic, bm25)
+    else:
+        results = _semantic_search(question, top_k)
 
-    return _semantic_search(question, top_k)
+    return apply_trust_filters(results)

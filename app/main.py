@@ -5,7 +5,7 @@ import re
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
-from app.api.routes import ingest, query, documents
+from app.api.routes import ingest, query, documents, conversations
 import sys
 
 app = FastAPI(title="ContextQuery API")
@@ -21,6 +21,7 @@ app.add_middleware(
 app.include_router(ingest.router)
 app.include_router(query.router)
 app.include_router(documents.router)
+app.include_router(conversations.router)
 
 
 @app.on_event("startup")

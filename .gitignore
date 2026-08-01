@@ -4,3 +4,9 @@ venv311/
 chroma_db/
 __pycache__/
 .DS_Store
+
+# Local eval/migration artifacts — contain raw document text, keep out of a public repo
+evals/chroma_backup_prefix.json
+evals/results_after_*.json
+evals/results_baseline_*.json
+evals/results_prefix_*.json
