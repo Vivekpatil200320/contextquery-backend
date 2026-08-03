@@ -7,8 +7,9 @@
 ![Chroma Cloud](https://img.shields.io/badge/Chroma-Cloud-FF6B6B)
 ![Langfuse](https://img.shields.io/badge/Langfuse-tracing-000000)
 ![Docker](https://img.shields.io/badge/Docker-containerized-2496ED?logo=docker&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-Postgres-3ECF8E?logo=supabase&logoColor=white)
 
-Grounded document Q&A. Upload a PDF or DOCX, ask a question, get an answer that's traceable to the exact passage it came from — nothing invented, nothing pulled from outside the document. Retrieval is hybrid — BM25 keyword search and semantic vector search fused with Reciprocal Rank Fusion, then reranked by an NVIDIA NIM reranker — so the LLM only ever sees the handful of chunks that actually matter.
+Grounded document Q&A. Upload a PDF or DOCX (or an OKF markdown bundle), ask a question, get an answer that's traceable to the exact passage it came from — nothing invented, nothing pulled from outside the document. Retrieval is hybrid — BM25 keyword search and semantic vector search fused with Reciprocal Rank Fusion, then reranked by an NVIDIA NIM reranker — so the LLM only ever sees the handful of chunks that actually matter. Trust-aware retrieval filters out stale or draft content before it ever reaches the model, and conversations persist across turns instead of resetting on every question.
 
 **Live API:** [contextquery-backend.onrender.com](https://contextquery-backend.onrender.com) · [Interactive docs](https://contextquery-backend.onrender.com/docs)
 **Frontend:** [contextquery-frontend](https://github.com/vivekpatil200320/contextquery-frontend) (Next.js 15) · [Live app](https://contextquery-frontend.vercel.app)
@@ -20,20 +21,33 @@ Built end-to-end on free-tier infrastructure — zero paid API spend.
 ## Results
 
 - **~40% reduction in irrelevant context injection** versus naive top-K vector retrieval, achieved by combining hybrid BM25 + semantic search (fused via Reciprocal Rank Fusion) with NVIDIA NIM reranking — fewer off-topic chunks reach the LLM, so answers stay grounded and cheaper to generate.
-- A repeatable eval harness ([`evals/eval_pipeline.py`](evals/eval_pipeline.py)) scores retrieval precision and answer faithfulness across semantic and hybrid modes; latest run: **100% retrieval precision** on applicable cases with ~2.4s average end-to-end latency ([`evals/results.json`](evals/results.json)).
+- A repeatable eval harness ([`evals/eval_pipeline.py`](evals/eval_pipeline.py)) scores retrieval precision and answer faithfulness across semantic and hybrid modes with deterministic keyword assertions (no LLM-as-judge); latest run ([`evals/results.json`](evals/results.json)):
+  - **6/6 retrieval precision** and **8/8 faithfulness** on the original 8-case suite, both semantic and hybrid modes, ~2.2–2.4s average end-to-end latency
+  - **2/2** on the new OKF trust-signal cases (draft vs. stable preference, expired-content handling), both modes
+- Chroma's collection was fixed to use **cosine similarity** instead of the default L2 distance, with embeddings normalized on both the ingest and query paths — the correctness fix these eval numbers are measured against.
 - Every LLM call and retrieval step is traced in **Langfuse**, so quality regressions are observable rather than anecdotal.
 
 ---
 
 ## What it does
 
-1. Upload a PDF or DOCX
-2. Text is extracted, chunked, embedded, and stored in a vector database
-3. Ask a question in plain language
-4. The system retrieves the most relevant chunks, reranks them for precision, and generates an answer using *only* that retrieved context
-5. Every answer ships with citations back to the source filename and chunk
+1. Upload a PDF, DOCX, or a bundle of [OKF](#okf-ingestion-adapter) markdown files
+2. Text (and, for OKF, structured metadata) is extracted, chunked, embedded, and stored in a vector database
+3. Ask a question in plain language, optionally as part of a saved, named conversation
+4. The system retrieves the most relevant chunks, filters out stale or lower-trust content, reranks the rest for precision, and generates an answer using *only* that retrieved context
+5. Every answer ships with citations back to the source filename and chunk — including OKF trust signals like `verified` and `status` where present
 
 If the documents don't contain an answer, the system says so — it doesn't fall back on the LLM's own training knowledge. That constraint is the entire point of the project.
+
+### OKF ingestion adapter
+
+OKF (Open Knowledge Format) bundles are directories of markdown files with YAML frontmatter — `type`, `title`, `tags`, and trust/freshness signals (`status`, `verified`, `stale_after`), plus markdown cross-links to other files in the bundle. `POST /api/ingest/okf` accepts a multi-file upload, parses frontmatter defensively (unknown fields are ignored, a v0.1-only file still parses cleanly), and preserves cross-links as edges in chunk metadata rather than discarding them. Parsed content flows through the same chunking/embedding pipeline as PDFs and DOCX — OKF is an ingestion format, not a new retrieval mechanism.
+
+At retrieval time, `status: draft` chunks are excluded when a non-draft version of the same content survives, and chunks past their `stale_after` date carry an explicit "may be outdated" caveat into the model's context instead of being presented as current fact. These signals stay raw and separate — there's no composite trust score collapsing them into one opaque number.
+
+### Conversations
+
+Questions can be asked standalone (as before) or inside a persisted, named conversation — backed by Supabase Postgres. Follow-up questions resolve against prior turns in the same thread, and every exchange (question, answer, sources) is saved so history survives a refresh or a server restart.
 
 ---
 
@@ -43,22 +57,28 @@ If the documents don't contain an answer, the system says so — it doesn't fall
 flowchart LR
     subgraph Ingestion
         A[Upload PDF/DOCX] --> B[Extract text<br/>pypdf / python-docx]
+        A2[Upload OKF bundle<br/>.md + frontmatter] --> B2[Parse frontmatter + links<br/>okf_parser]
         B --> C[Chunk text<br/>512 chars, 64 overlap]
-        C --> D[Embed chunks<br/>NVIDIA NIM, batched]
-        D --> E[(Chroma Cloud<br/>vector store)]
+        B2 --> C
+        C --> D[Embed chunks<br/>NVIDIA NIM, batched + normalized]
+        D --> E[(Chroma Cloud<br/>cosine similarity)]
     end
 
     subgraph Query
-        F[Question] --> G[Embed query<br/>NVIDIA NIM]
+        F[Question] --> G[Embed query<br/>NVIDIA NIM, normalized]
         F --> L[BM25 keyword search<br/>rank_bm25]
         G --> H[Semantic top-K<br/>Chroma similarity search]
         H --> M[Reciprocal Rank Fusion]
         L --> M
-        M --> I[Rerank<br/>NVIDIA NIM reranker]
+        M --> T[Trust-signal filter<br/>drop draft · flag stale]
+        T --> I[Rerank<br/>NVIDIA NIM reranker]
         I --> J[Generate grounded answer<br/>NVIDIA-hosted Llama 3.1]
         E -.retrieves from.-> H
         E -.corpus.-> L
         J --> K[Answer + cited sources]
+        F -.conversation_id.-> P[(Supabase Postgres<br/>conversations + messages)]
+        P -.prior turns.-> F
+        J -.persist.-> P
     end
 ```
 
@@ -74,9 +94,10 @@ Retrieval mode is a runtime switch (`RETRIEVAL_MODE=semantic|hybrid`): pure sema
 | Embeddings | NVIDIA NIM (`llama-nemotron-embed-1b-v2`) via LangChain | Free hosted tier, no local GPU needed |
 | Reranker | NVIDIA NIM (`llama-nemotron-rerank-1b-v2`) | Same free tier, meaningfully improves retrieval precision |
 | LLM | NVIDIA NIM (`meta/llama-3.1-8b-instruct`) | Free hosted inference — see [why not Ollama in production](#why-not-ollama-in-production) |
-| Vector store | Chroma Cloud (free tier) | See [why not local ChromaDB](#why-not-local-chromadb-in-production) |
+| Vector store | Chroma Cloud (free tier), cosine similarity | See [why not local ChromaDB](#why-not-local-chromadb-in-production) |
 | Observability | Langfuse (traces every LLM call and retrieval step) | Quality regressions are visible, not anecdotal |
-| File parsing | pypdf, python-docx | Standard, no paid OCR needed for text-based docs |
+| File parsing | pypdf, python-docx, PyYAML (OKF frontmatter) | Standard, no paid OCR needed for text-based docs |
+| Conversations | Supabase Postgres | Free managed Postgres; persists threads/messages beyond the vector store |
 
 ---
 
@@ -84,11 +105,17 @@ Retrieval mode is a runtime switch (`RETRIEVAL_MODE=semantic|hybrid`): pure sema
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| `POST` | `/api/ingest` | Upload and process a document |
-| `POST` | `/api/query` | Ask a question, get a complete answer |
+| `POST` | `/api/ingest` | Upload and process a PDF/DOCX |
+| `POST` | `/api/ingest/okf` | Upload and process an OKF markdown bundle (multi-file) |
+| `POST` | `/api/query` | Ask a question, get a complete answer (optionally scoped to a `conversation_id`) |
 | `POST` | `/api/query/stream` | Ask a question, stream the answer token-by-token (SSE) |
 | `GET` | `/api/documents` | List all ingested documents |
 | `DELETE` | `/api/documents/{id}` | Remove a document and its chunks |
+| `POST` | `/api/conversations` | Create a new conversation |
+| `GET` | `/api/conversations` | List saved conversations |
+| `GET` | `/api/conversations/{id}` | Get a conversation's full message history |
+| `PATCH` | `/api/conversations/{id}` | Rename a conversation |
+| `DELETE` | `/api/conversations/{id}` | Delete a conversation and its messages |
 | `GET` | `/health` | Health check |
 
 Full interactive docs at [`/docs`](https://contextquery-backend.onrender.com/docs).
@@ -122,6 +149,10 @@ RETRIEVAL_MODE=hybrid
 # Langfuse tracing (optional — leave blank to disable)
 LANGFUSE_PUBLIC_KEY=
 LANGFUSE_SECRET_KEY=
+
+# Supabase Postgres (required for conversation persistence)
+SUPABASE_URL=your_supabase_project_url
+SUPABASE_KEY=your_supabase_service_or_anon_key
 ```
 
 ```bash
@@ -180,7 +211,10 @@ A 950-page document chunks into several thousand pieces — embedding all of the
 
 ## What's not built (yet)
 
-- Conversation memory across queries (each question is currently independent)
+- Multi-user auth / row-level security on conversations (single-user personal project — Supabase policies are intentionally open)
+- A composite trust score combining `status`/`stale_after`/`verified`/`sources` into one number (deliberate — the OKF spec keeps these as raw, separate signals, and collapsing them would be an opinion, not engineering)
+- An OKF bundle *producer* (this project only consumes/ingests bundles, it doesn't generate them)
+- Summarization/compaction of long conversation history (full prior turns are passed to the prompt as-is)
 - Job status persistence across server restarts (in-memory tracking resets on redeploy — fine for a demo, would move to Postgres for anything long-running)
 - OCR for scanned/image-based PDFs (text-based documents only)
 
