@@ -40,7 +40,7 @@ langchain-nvidia-ai-endpoints==1.4.1
 langchain-protocol==0.0.18
 langchain-text-splitters==1.1.2
 langfuse==4.9.1
-langgraph==1.2.6
+langgraph==1.2.10
 langgraph-checkpoint==4.1.1
 langgraph-prebuilt==1.1.0
 langgraph-sdk==0.4.2
